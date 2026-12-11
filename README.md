@@ -1,0 +1,66 @@
+# NovarePoS
+
+A simple point of sale (PoS) app for a small holiday stand selling hot chocolate and candies. It runs in the browser and installs on Android as an app (PWA). No server, no account, works offline.
+
+Live: https://rafarodra.github.io/NovarePoS/
+
+## Features
+
+### Sell
+- Each product is a large button with its emoji, name and price.
+- Tap a product to add it to the sale. Tap again to add more. A badge shows the quantity.
+- The sale list lets you raise or lower each quantity with + and −.
+- The total updates as you tap.
+- Enter the money received by typing it or tapping quick buttons: 500, 1k, 2k, 5k, 10k, 20k.
+  - The quick buttons add up. Tapping 1k three times gives ₡3,000.
+  - "Exact" sets the amount to the total.
+  - The ✕ button next to the amount clears only the amount.
+- The app shows the change to give back, or how much money is still missing.
+- "Complete sale" is enabled only when the money received covers the total. It saves the sale and shows the change.
+- "Clear All" empties the current sale (items and amount). It never deletes products.
+
+### Products (inventory)
+- Add a product with an emoji, name and price.
+- Edit or delete a product.
+- Deleting a product keeps its past sales in the reports.
+
+### Reports
+- Pick any day (default: today).
+- Totals for the day: number of sales, units sold and money earned.
+- Bar chart per product with units and money, sorted by money. The best seller gets a 🏆.
+- List of the day's sales with time and items. A sale made by mistake can be removed.
+
+### General
+- English and Spanish. Use the ES / EN button in the top bar.
+- Currency is Costa Rican colones (₡).
+- Works offline after the first load.
+- Data is stored on the device only (browser `localStorage`). Nothing is sent anywhere.
+
+## Install on Android
+1. Open the live link in Chrome.
+2. Menu (⋮), then "Install app" or "Add to Home screen".
+3. Open it once with internet. After that it works offline.
+
+## Limits
+- Data lives on one phone. Clearing Chrome's site data or losing the phone erases the history. There is no backup or export yet.
+- Sales are not linked between devices.
+- No stock counts, discounts or receipts.
+
+## Files
+| File | Purpose |
+|---|---|
+| `index.html` | Page layout and styles |
+| `app.js` | All app logic |
+| `sw.js` | Service worker for offline use |
+| `manifest.json` | Install details (name, icons, colors) |
+| `icon-192.png`, `icon-512.png` | App icons |
+
+## Run locally
+```
+python3 -m http.server 8080 --bind 127.0.0.1
+```
+Open http://127.0.0.1:8080.
+
+## Deploy
+The site is served by GitHub Pages from the `main` branch. Push to `main` and it updates in about a minute.
+To force phones to refresh cached files, change the cache name (`novarepos-v2`) in `sw.js`.
