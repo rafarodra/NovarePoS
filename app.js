@@ -3,12 +3,12 @@ const S = {
   en:{sell:'Sell',items:'Products',report:'Reports',total:'Total',received:'Money received',change:'Change',charge:'Complete sale',clear:'Clear All',clearAmt:'Clear amount',exact:'Exact',
     short:'Missing',noItems:'No products yet. Go to Products and add some.',add:'+ Add product',name:'Name',price:'Price',emoji:'Emoji',save:'Save',cancel:'Cancel',
     edit:'Edit',del:'Delete',delQ:'Delete this product? Old sales stay in reports.',today:'Day',sales:'Sales',units:'Units',money:'Money',byProd:'By product',
-    sold:'Sale saved!',tapAdd:'Tap products to add them',history:'Sales of the day',undo:'Remove',noSales:'No sales this day.',lang:'Español',startBal:'Starting balance',setStart:'Set starting balance for today',inTill:'Cash in till',startHint:'Money in the till before the first sale',dayShown:'Sales of all users',backup:'Backup',exportB:'Export backup',importB:'Import backup',lastExp:'Last export',never:'never',merge:'Merge (keep what I have, add what is missing)',replaceAll:'Replace everything with the backup',badFile:'This file is not a valid NovarePoS backup',imported:'Backup imported',replQ:'Replace ALL data on this phone with the backup?',restore:'Restore from a backup file',noAdmin:'Backup has no admin user',allUsers:'All users',users:'Users',userId:'User ID',code:'Code',login:'Sign in',logout:'Sign out',createFirst:'Create the first user (admin)',confirm:'Repeat code',create:'Create user',bad:'Wrong ID or code',locked:'Too many tries. Wait',codesDiff:'Codes do not match',codeShort:'Code needs 4+ characters',idShort:'ID needs 3+ characters',exists:'That ID already exists',admin:'Admin',newUser:'+ New user',resetCode:'Change code',newCode:'New code',myAccount:'My account',delUserQ:'Delete this user and ALL their products and sales?',ok:'Done',asAdmin:'Make admin',lastAdmin:'Cannot remove the last admin',best:'Best seller',
+    sold:'Sale saved!',tapAdd:'Tap products to add them',history:'Sales of the day',undo:'Remove',noSales:'No sales this day.',lang:'Español',payCash:'Cash',paySinpe:'SINPE',payType:'Payment',sinpeNote:'SINPE transfer for the exact total. No change.',exactAmt:'Exact amount',cashSales:'Cash sales',sinpeSales:'SINPE sales (in bank)',byPay:'By payment',startBal:'Starting balance',setStart:'Set starting balance for today',inTill:'Cash in till',startHint:'Money in the till before the first sale',dayShown:'Sales of all users',backup:'Backup',exportB:'Export backup',importB:'Import backup',lastExp:'Last export',never:'never',merge:'Merge (keep what I have, add what is missing)',replaceAll:'Replace everything with the backup',badFile:'This file is not a valid NovarePoS backup',imported:'Backup imported',replQ:'Replace ALL data on this phone with the backup?',restore:'Restore from a backup file',noAdmin:'Backup has no admin user',allUsers:'All users',users:'Users',userId:'User ID',code:'Code',login:'Sign in',logout:'Sign out',createFirst:'Create the first user (admin)',confirm:'Repeat code',create:'Create user',bad:'Wrong ID or code',locked:'Too many tries. Wait',codesDiff:'Codes do not match',codeShort:'Code needs 4+ characters',idShort:'ID needs 3+ characters',exists:'That ID already exists',admin:'Admin',newUser:'+ New user',resetCode:'Change code',newCode:'New code',myAccount:'My account',delUserQ:'Delete this user and ALL their products and sales?',ok:'Done',asAdmin:'Make admin',lastAdmin:'Cannot remove the last admin',best:'Best seller',
     delSale:'Remove this sale?',cart:'Sale'},
   es:{sell:'Vender',items:'Productos',report:'Reportes',total:'Total',received:'Dinero recibido',change:'Vuelto',charge:'Cobrar',clear:'Limpiar todo',clearAmt:'Borrar monto',exact:'Exacto',
     short:'Falta',noItems:'Aún no hay productos. Ve a Productos y agrega.',add:'+ Agregar producto',name:'Nombre',price:'Precio',emoji:'Emoji',save:'Guardar',cancel:'Cancelar',
     edit:'Editar',del:'Borrar',delQ:'¿Borrar este producto? Las ventas viejas se quedan en reportes.',today:'Día',sales:'Ventas',units:'Unidades',money:'Dinero',byProd:'Por producto',
-    sold:'¡Venta guardada!',tapAdd:'Toca los productos para sumar',history:'Ventas del día',undo:'Quitar',noSales:'Sin ventas este día.',lang:'English',startBal:'Saldo inicial',setStart:'Pon el saldo inicial de hoy',inTill:'Efectivo en caja',startHint:'Dinero en la caja antes de la primera venta',dayShown:'Ventas de todos los usuarios',backup:'Copia de seguridad',exportB:'Exportar copia',importB:'Importar copia',lastExp:'Última copia',never:'nunca',merge:'Combinar (mantener lo mío, agregar lo que falta)',replaceAll:'Reemplazar todo con la copia',badFile:'Este archivo no es una copia válida de NovarePoS',imported:'Copia importada',replQ:'¿Reemplazar TODOS los datos de este teléfono con la copia?',restore:'Restaurar desde un archivo de copia',noAdmin:'La copia no tiene un usuario admin',allUsers:'Todos los usuarios',users:'Usuarios',userId:'ID de usuario',code:'Código',login:'Entrar',logout:'Salir',createFirst:'Crea el primer usuario (admin)',confirm:'Repite el código',create:'Crear usuario',bad:'ID o código incorrecto',locked:'Muchos intentos. Espera',codesDiff:'Los códigos no coinciden',codeShort:'El código necesita 4+ caracteres',idShort:'El ID necesita 3+ caracteres',exists:'Ese ID ya existe',admin:'Admin',newUser:'+ Nuevo usuario',resetCode:'Cambiar código',newCode:'Código nuevo',myAccount:'Mi cuenta',delUserQ:'¿Borrar este usuario y TODOS sus productos y ventas?',ok:'Listo',asAdmin:'Hacer admin',lastAdmin:'No se puede quitar el último admin',best:'Más vendido',
+    sold:'¡Venta guardada!',tapAdd:'Toca los productos para sumar',history:'Ventas del día',undo:'Quitar',noSales:'Sin ventas este día.',lang:'English',payCash:'Efectivo',paySinpe:'SINPE',payType:'Pago',sinpeNote:'Transferencia SINPE por el total exacto. Sin vuelto.',exactAmt:'Monto exacto',cashSales:'Ventas en efectivo',sinpeSales:'Ventas SINPE (en banco)',byPay:'Por tipo de pago',startBal:'Saldo inicial',setStart:'Pon el saldo inicial de hoy',inTill:'Efectivo en caja',startHint:'Dinero en la caja antes de la primera venta',dayShown:'Ventas de todos los usuarios',backup:'Copia de seguridad',exportB:'Exportar copia',importB:'Importar copia',lastExp:'Última copia',never:'nunca',merge:'Combinar (mantener lo mío, agregar lo que falta)',replaceAll:'Reemplazar todo con la copia',badFile:'Este archivo no es una copia válida de NovarePoS',imported:'Copia importada',replQ:'¿Reemplazar TODOS los datos de este teléfono con la copia?',restore:'Restaurar desde un archivo de copia',noAdmin:'La copia no tiene un usuario admin',allUsers:'Todos los usuarios',users:'Usuarios',userId:'ID de usuario',code:'Código',login:'Entrar',logout:'Salir',createFirst:'Crea el primer usuario (admin)',confirm:'Repite el código',create:'Crear usuario',bad:'ID o código incorrecto',locked:'Muchos intentos. Espera',codesDiff:'Los códigos no coinciden',codeShort:'El código necesita 4+ caracteres',idShort:'El ID necesita 3+ caracteres',exists:'Ese ID ya existe',admin:'Admin',newUser:'+ Nuevo usuario',resetCode:'Cambiar código',newCode:'Código nuevo',myAccount:'Mi cuenta',delUserQ:'¿Borrar este usuario y TODOS sus productos y ventas?',ok:'Listo',asAdmin:'Hacer admin',lastAdmin:'No se puede quitar el último admin',best:'Más vendido',
     delSale:'¿Quitar esta venta?',cart:'Venta'}
 };
 const CUR='₡';
@@ -23,7 +23,7 @@ const K=k=>'pos.u.'+user.id+'.'+k;
 function enter(u){
   user=u;sessionStorage.setItem('pos.session',u.id);
   items=load('pos.items',DEFAULT_ITEMS.map(x=>({...x})));sales=load('pos.sales',[]);
-  cart={};received='';tab='sell';
+  cart={};received='';payType='cash';tab='sell';
 }
 function migrateItems(){ // one time: merge per-user product lists into one shared list
   if(!users.length||localStorage.getItem('pos.itemsShared'))return;
@@ -50,7 +50,7 @@ const newSalt=()=>[...crypto.getRandomValues(new Uint8Array(16))].map(x=>x.toStr
 async function makeUser(id,code,admin){const salt=newSalt();return{id,salt,hash:await hashCode(code,salt),admin}}
 const normId=v=>v.trim().toLowerCase().replace(/[^a-z0-9._-]/g,'');
 let lang=load('pos.lang','en');
-let repUser='', tab='sell', cart={}, received='', repDay=dayKey(new Date());
+let payType='cash', repUser='', tab='sell', cart={}, received='', repDay=dayKey(new Date());
 const t=k=>S[lang][k];
 const $=s=>document.querySelector(s);
 const money=n=>CUR+Math.round(n).toLocaleString('en-US');
@@ -62,7 +62,8 @@ function startForm(day){
   const cur=startOf(day);
   modal(`<h3 style="margin-top:0">${t('startBal')} — ${day}</h3><small>${t('startHint')}</small>
   <input id="sb" inputmode="numeric" placeholder="${CUR}0" value="${cur??''}" style="margin-top:8px">
-  <div class="row">${[0,5000,10000,20000].map(v=>`<button class="chip" data-a="sbset" data-v="${v}">${v?v/1000+'k':'0'}</button>`).join('')}</div>
+  <div class="row">${[500,1000,2000,5000,10000,20000].map(v=>`<button class="chip" data-a="sbset" data-add="1" data-v="${v}">${v>=1000?v/1000+'k':v}</button>`).join('')}
+    <button class="chip" data-a="sbexact">${t('exactAmt')}</button><button class="chip" data-a="sbclear" style="border-color:var(--red);color:var(--red)">✕</button></div>
   <button class="big" data-a="sbsave" data-day="${day}">${t('save')}</button><button class="big gray" data-a="mclose">${t('cancel')}</button>`);
 }
 const cartTotal=()=>items.reduce((a,i)=>a+(cart[i.id]||0)*i.price,0);
@@ -89,15 +90,17 @@ function rSell(){
     ${cart[i.id]?`<span class="badge">${cart[i.id]}</span>`:''}<span class="e">${esc(i.emoji)}</span>${esc(i.name)}<div class="p">${money(i.price)}</div></button>`).join('')}</div>
   <div class="cart">${lines||`<div class="empty" style="padding:8px">${t('tapAdd')}</div>`}
     <div class="total"><span>${t('total')}</span><span>${money(total)}</span></div>
+    <div class="row"><button class="chip" data-a="pay" data-v="cash" style="${payType==='cash'?'background:var(--brown);color:#fff':''}">💵 ${t('payCash')}</button><button class="chip" data-a="pay" data-v="sinpe" style="${payType==='sinpe'?'background:var(--brown);color:#fff':''}">📲 ${t('paySinpe')}</button></div>
+    ${payType==='sinpe'?`<div class="change" style="font-size:16px;background:#e8f0fe;color:#1a56c4">${t('sinpeNote')}</div>
+    <button class="big" data-a="charge" ${total>0?'':'disabled'}>${t('charge')}</button><button class="big gray" data-a="clear">${t('clear')}</button></div>`:`
     <label>${t('received')}</label>
     <div style="display:flex;gap:6px"><input id="rec" inputmode="numeric" pattern="[0-9]*" value="${received}" placeholder="${CUR}0"><button class="chip" style="flex:0 0 64px;border-color:var(--red);color:var(--red);font-size:20px" data-a="clramt" aria-label="${t('clearAmt')}">✕</button></div>
     <div class="row">${[500,1000,2000,5000,10000,20000].map(v=>`<button class="chip" data-a="cash" data-add="1" data-v="${v}">${v>=1000?v/1000+'k':v}</button>`).join('')}
       <button class="chip" data-a="cash" data-v="${total}">${t('exact')}</button></div>
     ${total>0&&received!==''?`<div class="change ${diff<0?'bad':''}">${diff<0?t('short')+': '+money(-diff):t('change')+': '+money(diff)}</div>`:''}
     <button class="big" data-a="charge" ${total>0&&(received===''||diff>=0)?'':'disabled'}>${t('charge')}</button>
-    <button class="big gray" data-a="clear">${t('clear')}</button></div>`;
-  const inp=$('#rec');
-  inp.oninput=()=>{received=inp.value.replace(/\D/g,'');updateChange()};
+    <button class="big gray" data-a="clear">${t('clear')}</button></div>`}`;
+  const inp=$('#rec');if(inp)inp.oninput=()=>{received=inp.value.replace(/\D/g,'');updateChange()};
 }
 function updateChange(){ // re-render but keep focus
   const inp=$('#rec'),pos=inp&&inp.selectionStart;rSell();const n=$('#rec');if(n){n.focus();try{n.setSelectionRange(pos,pos)}catch{}}
@@ -117,13 +120,14 @@ function rReport(){
   const rows=Object.values(by).sort((a,b)=>b.m-a.m), max=rows[0]?.m||1;
   $('#main').innerHTML=`<label>${t('today')}</label><div style="display:flex;gap:6px"><input type="date" id="rd" value="${repDay}"><select id="ru" style="font-size:18px;border:2px solid #eadbc9;border-radius:10px;padding:6px"><option value="">${t('allUsers')}</option>${users.map(u=>`<option value="${esc(u.id)}" ${u.id===repUser?'selected':''}>${esc(u.id)}</option>`).join('')}</select></div>
   <div class="kpi" style="margin-top:8px"><div>${t('sales')}<b>${ds.length}</b></div><div>${t('units')}<b>${units}</b></div><div>${t('money')}<b>${money(tot)}</b></div></div>
-  ${(()=>{const all=sales.filter(s=>dayKey(new Date(s.ts))===repDay),sum=all.reduce((a,s)=>a+s.total,0),sb=startOf(repDay);
+  ${(()=>{const all=sales.filter(s=>dayKey(new Date(s.ts))===repDay),sum=all.filter(s=>s.pay!=='sinpe').reduce((a,s)=>a+s.total,0),sinpe=all.filter(s=>s.pay==='sinpe').reduce((a,s)=>a+s.total,0),sb=startOf(repDay);
     return`<div class="cart" style="margin-top:8px"><div class="line"><span class="n">${t('startBal')}</span><b>${sb===undefined?'—':money(sb)}</b><button data-a="sbopen" data-day="${repDay}" style="width:auto;border-radius:8px;padding:0 10px">✎</button></div>
-    <div class="line"><span class="n">+ ${t('sales')} <small>(${t('dayShown')})</small></span><b>${money(sum)}</b></div>
-    <div class="line" style="border-top:2px solid #eadbc9;font-size:18px"><span class="n"><b>${t('inTill')}</b></span><b>${money((sb||0)+sum)}</b></div></div>`})()}
+    <div class="line"><span class="n">+ 💵 ${t('cashSales')} <small>(${t('dayShown')})</small></span><b>${money(sum)}</b></div>
+    <div class="line" style="border-top:2px solid #eadbc9;font-size:18px"><span class="n"><b>${t('inTill')}</b></span><b>${money((sb||0)+sum)}</b></div>
+    <div class="line" style="color:#1a56c4"><span class="n">📲 ${t('sinpeSales')}</span><b>${money(sinpe)}</b></div></div>`})()}
   <h3>${t('byProd')}</h3>${rows.length?rows.map((r,i)=>`<div style="margin-bottom:8px"><div style="display:flex;justify-content:space-between"><span>${i==0?'🏆 ':''}${esc(r.emoji)} ${esc(r.name)} × ${r.q}</span><b>${money(r.m)}</b></div>
     <div class="bar" style="width:${Math.max(4,r.m/max*100)}%"></div></div>`).join(''):`<div class="empty">${t('noSales')}</div>`}
-  <h3>${t('history')}</h3>${ds.slice().reverse().map(s=>`<div class="item"><span class="n">${new Date(s.ts).toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'})} — ${s.lines.map(l=>l.qty+'× '+esc(l.name)).join(', ')}<br><small>👤 ${esc(s.by||'?')}</small></span>
+  <h3>${t('history')}</h3>${ds.slice().reverse().map(s=>`<div class="item"><span class="n">${new Date(s.ts).toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'})} — ${s.lines.map(l=>l.qty+'× '+esc(l.name)).join(', ')}<br><small>👤 ${esc(s.by||'?')} · ${s.pay==='sinpe'?'📲 SINPE':'💵 '+t('payCash')}</small></span>
     <b>${money(s.total)}</b>${user.admin||s.by===user.id?`<button data-a="rmsale" data-id="${s.id}">${t('undo')}</button>`:''}</div>`).join('')}
 `;
   $('#ru').onchange=e=>{repUser=e.target.value;rReport()};
@@ -176,7 +180,7 @@ function cleanBackup(d){
   const str=v=>typeof v==='string',num=v=>typeof v==='number'&&isFinite(v);
   const us=d.users.filter(u=>u&&str(u.id)&&str(u.salt)&&str(u.hash)).map(u=>({id:normId(u.id),salt:u.salt,hash:u.hash,admin:!!u.admin})).filter(u=>u.id.length>=3);
   const it=d.items.filter(i=>i&&str(i.name)&&num(i.price)&&i.price>=0).map((i,n)=>({id:num(i.id)?i.id:Date.now()+n,name:i.name.slice(0,60),price:Math.round(i.price),emoji:str(i.emoji)?i.emoji.slice(0,8):'🍬'}));
-  const sl=d.sales.filter(x=>x&&num(x.id)&&num(x.ts)&&num(x.total)&&Array.isArray(x.lines)).map(x=>({id:x.id,ts:x.ts,by:str(x.by)?x.by:'',total:x.total,received:num(x.received)?x.received:x.total,change:num(x.change)?x.change:0,
+  const sl=d.sales.filter(x=>x&&num(x.id)&&num(x.ts)&&num(x.total)&&Array.isArray(x.lines)).map(x=>({id:x.id,ts:x.ts,by:str(x.by)?x.by:'',pay:x.pay==='sinpe'?'sinpe':'cash',total:x.total,received:num(x.received)?x.received:x.total,change:num(x.change)?x.change:0,
     lines:x.lines.filter(l=>l&&str(l.name)&&num(l.price)&&num(l.qty)).map(l=>({id:l.id,name:l.name.slice(0,60),emoji:str(l.emoji)?l.emoji.slice(0,8):'',price:l.price,qty:l.qty}))}));
   const st={};if(d.starts&&typeof d.starts==='object')for(const k in d.starts){if(/^\d{4}-\d\d-\d\d$/.test(k)&&num(d.starts[k])&&d.starts[k]>=0)st[k]=Math.round(d.starts[k])}
   return{users:us,items:it,sales:sl,starts:st};
@@ -231,7 +235,9 @@ document.addEventListener('click',async e=>{
     $('#amsg').textContent=t('bad');return;
   }
   if(a==='sbopen'){startForm(b.dataset.day);return}
-  if(a==='sbset'){$('#sb').value=b.dataset.v;return}
+  if(a==='sbset'){$('#sb').value=(parseInt($('#sb').value.replace(/\D/g,'')||'0',10)+ +b.dataset.v);return}
+  if(a==='sbclear'){$('#sb').value='';$('#sb').focus();return}
+  if(a==='sbexact'){$('#sb').value='';$('#sb').focus();return}
   if(a==='sbsave'){const v=parseInt($('#sb').value.replace(/\D/g,''),10);if(!(v>=0))return;const o=starts();o[b.dataset.day]=v;save('pos.starts',o);closeModal();render();return}
   if(a==='export'){exportBackup();return}
   if(a==='importpick'){$('#file').value='';$('#file').click();return}
@@ -260,13 +266,14 @@ document.addEventListener('click',async e=>{
   else if(a==='dec'){cart[id]=(cart[id]||0)-1;if(cart[id]<=0)delete cart[id];rSell()}
   else if(a==='cash'){received=String(b.dataset.add?(parseInt(received||'0',10)+ +b.dataset.v):b.dataset.v);rSell()}
   else if(a==='clramt'){received='';rSell()}
-  else if(a==='clear'){cart={};received='';rSell()}
+  else if(a==='clear'){cart={};received='';payType='cash';rSell()}
+  else if(a==='pay'){payType=b.dataset.v;rSell()}
   else if(a==='charge'){
-    const total=cartTotal(),rec=parseInt(received||'0',10);
+    const total=cartTotal(),sinpe=payType==='sinpe',rec=sinpe?total:parseInt(received||'0',10);
     const lines=items.filter(i=>cart[i.id]).map(i=>({id:i.id,name:i.name,emoji:i.emoji,price:i.price,qty:cart[i.id]}));
-    sales=load('pos.sales',[]);sales.push({id:Date.now(),ts:Date.now(),by:user.id,lines,total,received:rec,change:rec-total});save('pos.sales',sales);
-    modal(`<div class="ok">✅ ${t('sold')}<br><br>${t('change')}: ${money(rec-total)}</div>`);
-    cart={};received='';setTimeout(()=>{closeModal();render()},2200);
+    sales=load('pos.sales',[]);sales.push({id:Date.now(),ts:Date.now(),by:user.id,pay:payType,lines,total,received:rec,change:rec-total});save('pos.sales',sales);
+    modal(`<div class="ok">✅ ${t('sold')}<br><br>${sinpe?'📲 '+t('paySinpe'):t('change')+': '+money(rec-total)}</div>`);
+    cart={};received='';payType='cash';setTimeout(()=>{closeModal();render()},2200);
   }
   else if(a==='new')form(null);
   else if(a==='edit')form(items.find(i=>i.id===id));

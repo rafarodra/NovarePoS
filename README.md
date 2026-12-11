@@ -15,14 +15,18 @@ Live: https://rafarodra.github.io/NovarePoS/
   - The quick buttons add up. Tapping 1k three times gives ₡3,000.
   - "Exact" sets the amount to the total.
   - The ✕ button next to the amount clears only the amount.
-- The app shows the change to give back, or how much money is still missing.
+- Choose the payment type: 💵 Cash or 📲 SINPE (Costa Rican bank transfer). The default is Cash.
+  - SINPE sales are for the exact total, with no money-received step and no change.
+  - Each sale saves its payment type. Reports show it on every sale. Old sales count as cash.
+- For cash, the app shows the change to give back, or how much money is still missing.
 - "Complete sale" is enabled only when the money received covers the total. It saves the sale and shows the change.
 - "Clear All" empties the current sale (items and amount). It never deletes products.
 
 ### Starting balance
 - Set the money in the till at the start of each day. The Sell screen has a 💰 button at the top for today. It is yellow until the balance is set.
-- Reports show, for the chosen day: starting balance, plus sales, equals cash in till.
-- The cash in till counts the sales of all users, even when the user filter is on.
+- The starting balance screen has the same quick buttons as a sale (500 to 20k, they add up), an "Exact amount" button to type any amount, and ✕ to clear.
+- Reports show, for the chosen day: starting balance, plus cash sales, equals cash in till. SINPE sales are listed apart because that money goes to the bank, not the till.
+- The cash in till counts the cash sales of all users, even when the user filter is on.
 - Any user can set or change the balance of any day. Backups include the balances.
 
 ### Products (inventory)
