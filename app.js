@@ -150,6 +150,7 @@ function rAuth(){
   msg='';
 }
 function rUsers(){
+  setTimeout(()=>{const m=$('#main');if(m&&tab==='users')m.insertAdjacentHTML('beforeend',`<p style="text-align:center;color:var(--muted);font-size:12px;margin-top:20px">NovarePoS ${VERSION}</p>`)},0);
   const admin=user.admin;
   $('#main').innerHTML=`<h3 style="margin-top:0">${t('myAccount')}: ${esc(user.id)} ${admin?'<small>('+t('admin')+')</small>':''}</h3>
   <button class="big gray" data-a="chcode" data-id="${esc(user.id)}" style="margin-top:0">${t('resetCode')}</button>
@@ -305,6 +306,11 @@ $('#file').onchange=async e=>{
       <button class="big gray" data-a="mclose">${t('cancel')}</button>`);
   }catch{alert(t('badFile'))}
 };
-if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
+const VERSION='v12';
+if('serviceWorker' in navigator){
+  const had=!!navigator.serviceWorker.controller;let reloaded=false;
+  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!reloaded){reloaded=true;location.reload()}});
+  navigator.serviceWorker.register('sw.js').then(r=>r.update()).catch(()=>{});
+}
 {const sid=sessionStorage.getItem('pos.session'),u=users.find(x=>x.id===sid);if(u)enter(u)}
 render();
