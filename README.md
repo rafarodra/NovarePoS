@@ -28,13 +28,17 @@ Live: https://rafarodra.github.io/NovarePoS/
 - Pick any day (default: today).
 - Totals for the day: number of sales, units sold and money earned.
 - Bar chart per product with units and money, sorted by money. The best seller gets a 🏆.
-- List of the day's sales with time and items. A sale made by mistake can be removed.
+- List of the day's sales with time, items and the user who sold. A user filter shows one person or everyone.
+- A sale made by mistake can be removed.
 
 ### Users and sign-in
 - Sign in with a user ID and a code (4 or more characters).
 - The first time the app opens, you create the first user. That user is the admin.
 - The admin can add users, change anyone's code and delete users. Every user can change their own code.
-- Each user has their own products and sales. Users do not see each other's data.
+- Sales are shared. All users on the phone see the same sales in Reports.
+- Each sale records who made it. Reports show the seller and can filter by user.
+- A sale can be removed by the admin or by the user who made it.
+- Each user has their own product list.
 - Codes are stored as salted hashes (PBKDF2), never as plain text.
 - After 5 wrong tries, sign-in waits 30 seconds.
 - The app asks for sign-in again when it is closed and reopened. "Sign out" is in the top bar.

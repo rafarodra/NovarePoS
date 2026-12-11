@@ -3,12 +3,12 @@ const S = {
   en:{sell:'Sell',items:'Products',report:'Reports',total:'Total',received:'Money received',change:'Change',charge:'Complete sale',clear:'Clear All',clearAmt:'Clear amount',exact:'Exact',
     short:'Missing',noItems:'No products yet. Go to Products and add some.',add:'+ Add product',name:'Name',price:'Price',emoji:'Emoji',save:'Save',cancel:'Cancel',
     edit:'Edit',del:'Delete',delQ:'Delete this product? Old sales stay in reports.',today:'Day',sales:'Sales',units:'Units',money:'Money',byProd:'By product',
-    sold:'Sale saved!',tapAdd:'Tap products to add them',history:'Sales of the day',undo:'Remove',noSales:'No sales this day.',lang:'Español',users:'Users',userId:'User ID',code:'Code',login:'Sign in',logout:'Sign out',createFirst:'Create the first user (admin)',confirm:'Repeat code',create:'Create user',bad:'Wrong ID or code',locked:'Too many tries. Wait',codesDiff:'Codes do not match',codeShort:'Code needs 4+ characters',idShort:'ID needs 3+ characters',exists:'That ID already exists',admin:'Admin',newUser:'+ New user',resetCode:'Change code',newCode:'New code',myAccount:'My account',delUserQ:'Delete this user and ALL their products and sales?',ok:'Done',asAdmin:'Make admin',lastAdmin:'Cannot remove the last admin',best:'Best seller',
+    sold:'Sale saved!',tapAdd:'Tap products to add them',history:'Sales of the day',undo:'Remove',noSales:'No sales this day.',lang:'Español',allUsers:'All users',users:'Users',userId:'User ID',code:'Code',login:'Sign in',logout:'Sign out',createFirst:'Create the first user (admin)',confirm:'Repeat code',create:'Create user',bad:'Wrong ID or code',locked:'Too many tries. Wait',codesDiff:'Codes do not match',codeShort:'Code needs 4+ characters',idShort:'ID needs 3+ characters',exists:'That ID already exists',admin:'Admin',newUser:'+ New user',resetCode:'Change code',newCode:'New code',myAccount:'My account',delUserQ:'Delete this user and ALL their products and sales?',ok:'Done',asAdmin:'Make admin',lastAdmin:'Cannot remove the last admin',best:'Best seller',
     delSale:'Remove this sale?',cart:'Sale'},
   es:{sell:'Vender',items:'Productos',report:'Reportes',total:'Total',received:'Dinero recibido',change:'Vuelto',charge:'Cobrar',clear:'Limpiar todo',clearAmt:'Borrar monto',exact:'Exacto',
     short:'Falta',noItems:'Aún no hay productos. Ve a Productos y agrega.',add:'+ Agregar producto',name:'Nombre',price:'Precio',emoji:'Emoji',save:'Guardar',cancel:'Cancelar',
     edit:'Editar',del:'Borrar',delQ:'¿Borrar este producto? Las ventas viejas se quedan en reportes.',today:'Día',sales:'Ventas',units:'Unidades',money:'Dinero',byProd:'Por producto',
-    sold:'¡Venta guardada!',tapAdd:'Toca los productos para sumar',history:'Ventas del día',undo:'Quitar',noSales:'Sin ventas este día.',lang:'English',users:'Usuarios',userId:'ID de usuario',code:'Código',login:'Entrar',logout:'Salir',createFirst:'Crea el primer usuario (admin)',confirm:'Repite el código',create:'Crear usuario',bad:'ID o código incorrecto',locked:'Muchos intentos. Espera',codesDiff:'Los códigos no coinciden',codeShort:'El código necesita 4+ caracteres',idShort:'El ID necesita 3+ caracteres',exists:'Ese ID ya existe',admin:'Admin',newUser:'+ Nuevo usuario',resetCode:'Cambiar código',newCode:'Código nuevo',myAccount:'Mi cuenta',delUserQ:'¿Borrar este usuario y TODOS sus productos y ventas?',ok:'Listo',asAdmin:'Hacer admin',lastAdmin:'No se puede quitar el último admin',best:'Más vendido',
+    sold:'¡Venta guardada!',tapAdd:'Toca los productos para sumar',history:'Ventas del día',undo:'Quitar',noSales:'Sin ventas este día.',lang:'English',allUsers:'Todos los usuarios',users:'Usuarios',userId:'ID de usuario',code:'Código',login:'Entrar',logout:'Salir',createFirst:'Crea el primer usuario (admin)',confirm:'Repite el código',create:'Crear usuario',bad:'ID o código incorrecto',locked:'Muchos intentos. Espera',codesDiff:'Los códigos no coinciden',codeShort:'El código necesita 4+ caracteres',idShort:'El ID necesita 3+ caracteres',exists:'Ese ID ya existe',admin:'Admin',newUser:'+ Nuevo usuario',resetCode:'Cambiar código',newCode:'Código nuevo',myAccount:'Mi cuenta',delUserQ:'¿Borrar este usuario y TODOS sus productos y ventas?',ok:'Listo',asAdmin:'Hacer admin',lastAdmin:'No se puede quitar el último admin',best:'Más vendido',
     delSale:'¿Quitar esta venta?',cart:'Venta'}
 };
 const CUR='₡';
@@ -22,9 +22,17 @@ let user=null, items=[], sales=[];
 const K=k=>'pos.u.'+user.id+'.'+k;
 function enter(u){
   user=u;sessionStorage.setItem('pos.session',u.id);
-  items=load(K('items'),DEFAULT_ITEMS.map(x=>({...x})));sales=load(K('sales'),[]);
+  items=load(K('items'),DEFAULT_ITEMS.map(x=>({...x})));sales=load('pos.sales',[]);
   cart={};received='';tab='sell';
 }
+function migrateSales(){ // one time: merge per-user sales into one shared list
+  if(!users.length||localStorage.getItem('pos.salesShared'))return;
+  const all=load('pos.sales',[]),seen=new Set(all.map(x=>x.id));
+  all.forEach(x=>{x.by=x.by||users[0].id});
+  users.forEach(u=>{const k='pos.u.'+u.id+'.sales';load(k,[]).forEach(x=>{if(!seen.has(x.id)){x.by=x.by||u.id;all.push(x);seen.add(x.id)}});localStorage.removeItem(k)});
+  all.sort((a,b)=>a.ts-b.ts);save('pos.sales',all);localStorage.setItem('pos.salesShared','1');
+}
+migrateSales();
 function leave(){user=null;items=[];sales=[];sessionStorage.removeItem('pos.session');cart={};received=''}
 async function hashCode(code,salt){
   const k=await crypto.subtle.importKey('raw',new TextEncoder().encode(code),'PBKDF2',false,['deriveBits']);
@@ -35,7 +43,7 @@ const newSalt=()=>[...crypto.getRandomValues(new Uint8Array(16))].map(x=>x.toStr
 async function makeUser(id,code,admin){const salt=newSalt();return{id,salt,hash:await hashCode(code,salt),admin}}
 const normId=v=>v.trim().toLowerCase().replace(/[^a-z0-9._-]/g,'');
 let lang=load('pos.lang','en');
-let tab='sell', cart={}, received='', repDay=dayKey(new Date());
+let repUser='', tab='sell', cart={}, received='', repDay=dayKey(new Date());
 const t=k=>S[lang][k];
 const $=s=>document.querySelector(s);
 const money=n=>CUR+Math.round(n).toLocaleString('en-US');
@@ -84,17 +92,19 @@ function rItems(){
 }
 
 function rReport(){
-  const ds=sales.filter(s=>dayKey(new Date(s.ts))===repDay);
+  sales=load('pos.sales',[]);
+  const ds=sales.filter(s=>dayKey(new Date(s.ts))===repDay&&(!repUser||s.by===repUser));
   const by={};let units=0,tot=0;
   ds.forEach(s=>{tot+=s.total;s.lines.forEach(l=>{const b=by[l.name]??={name:l.name,emoji:l.emoji||'',q:0,m:0};b.q+=l.qty;b.m+=l.qty*l.price;units+=l.qty})});
   const rows=Object.values(by).sort((a,b)=>b.m-a.m), max=rows[0]?.m||1;
-  $('#main').innerHTML=`<label>${t('today')}</label><input type="date" id="rd" value="${repDay}">
+  $('#main').innerHTML=`<label>${t('today')}</label><div style="display:flex;gap:6px"><input type="date" id="rd" value="${repDay}"><select id="ru" style="font-size:18px;border:2px solid #eadbc9;border-radius:10px;padding:6px"><option value="">${t('allUsers')}</option>${users.map(u=>`<option value="${esc(u.id)}" ${u.id===repUser?'selected':''}>${esc(u.id)}</option>`).join('')}</select></div>
   <div class="kpi" style="margin-top:8px"><div>${t('sales')}<b>${ds.length}</b></div><div>${t('units')}<b>${units}</b></div><div>${t('money')}<b>${money(tot)}</b></div></div>
   <h3>${t('byProd')}</h3>${rows.length?rows.map((r,i)=>`<div style="margin-bottom:8px"><div style="display:flex;justify-content:space-between"><span>${i==0?'🏆 ':''}${esc(r.emoji)} ${esc(r.name)} × ${r.q}</span><b>${money(r.m)}</b></div>
     <div class="bar" style="width:${Math.max(4,r.m/max*100)}%"></div></div>`).join(''):`<div class="empty">${t('noSales')}</div>`}
-  <h3>${t('history')}</h3>${ds.slice().reverse().map(s=>`<div class="item"><span class="n">${new Date(s.ts).toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'})} — ${s.lines.map(l=>l.qty+'× '+esc(l.name)).join(', ')}</span>
-    <b>${money(s.total)}</b><button data-a="rmsale" data-id="${s.id}">${t('undo')}</button></div>`).join('')}
+  <h3>${t('history')}</h3>${ds.slice().reverse().map(s=>`<div class="item"><span class="n">${new Date(s.ts).toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'})} — ${s.lines.map(l=>l.qty+'× '+esc(l.name)).join(', ')}<br><small>👤 ${esc(s.by||'?')}</small></span>
+    <b>${money(s.total)}</b>${user.admin||s.by===user.id?`<button data-a="rmsale" data-id="${s.id}">${t('undo')}</button>`:''}</div>`).join('')}
 `;
+  $('#ru').onchange=e=>{repUser=e.target.value;rReport()};
   $('#rd').onchange=e=>{repDay=e.target.value||dayKey(new Date());rReport()};
 }
 
@@ -150,7 +160,8 @@ document.addEventListener('click',async e=>{
       if(err){$('#amsg').textContent=err;return}
       const u=await makeUser(uid,c,true);users=[u];save('pos.users',users);
       // move any data saved before the user module existed to this user
-      for(const k of ['items','sales']){const old=localStorage.getItem('pos.'+k);if(old){localStorage.setItem('pos.u.'+uid+'.'+k,old);localStorage.removeItem('pos.'+k)}}
+      {const old=localStorage.getItem('pos.items');if(old){localStorage.setItem('pos.u.'+uid+'.items',old);localStorage.removeItem('pos.items')}}
+      {const all=load('pos.sales',[]);all.forEach(x=>{x.by=x.by||uid});save('pos.sales',all);localStorage.setItem('pos.salesShared','1')}
       enter(u);render();return;
     }
     const lock=load('pos.lock',{n:0,until:0});
@@ -177,7 +188,7 @@ document.addEventListener('click',async e=>{
   if(a==='deluser'){
     if(!user.admin||sid===user.id)return;
     if(confirm(t('delUserQ'))){users=users.filter(x=>x.id!==sid);save('pos.users',users);
-      ['items','sales'].forEach(k=>localStorage.removeItem('pos.u.'+sid+'.'+k));rUsers()}
+      localStorage.removeItem('pos.u.'+sid+'.items');rUsers()}
     return;
   }
   if(a==='inc'){cart[id]=(cart[id]||0)+1;rSell()}
@@ -188,7 +199,7 @@ document.addEventListener('click',async e=>{
   else if(a==='charge'){
     const total=cartTotal(),rec=parseInt(received||'0',10);
     const lines=items.filter(i=>cart[i.id]).map(i=>({id:i.id,name:i.name,emoji:i.emoji,price:i.price,qty:cart[i.id]}));
-    sales.push({id:Date.now(),ts:Date.now(),lines,total,received:rec,change:rec-total});save(K('sales'),sales);
+    sales=load('pos.sales',[]);sales.push({id:Date.now(),ts:Date.now(),by:user.id,lines,total,received:rec,change:rec-total});save('pos.sales',sales);
     modal(`<div class="ok">✅ ${t('sold')}<br><br>${t('change')}: ${money(rec-total)}</div>`);
     cart={};received='';setTimeout(()=>{closeModal();render()},2200);
   }
@@ -202,7 +213,7 @@ document.addEventListener('click',async e=>{
     if(id){Object.assign(items.find(i=>i.id===id),{name,price,emoji})}else items.push({id:Date.now(),name,price,emoji});
     save(K('items'),items);closeModal();rItems();
   }
-  else if(a==='rmsale'){if(confirm(t('delSale'))){sales=sales.filter(s=>s.id!==id);save(K('sales'),sales);rReport()}}
+  else if(a==='rmsale'){if(confirm(t('delSale'))){sales=load('pos.sales',[]).filter(s=>s.id!==id);save('pos.sales',sales);rReport()}}
   else if(a==='lang'){lang=lang==='en'?'es':'en';save('pos.lang',lang);render()}
 });
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
