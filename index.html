@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<meta name="theme-color" content="#6b3f2a">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<title>NovarePoS</title>
+<style>
+:root{--brown:#6b3f2a;--cream:#fff6ec;--pink:#ff7ab0;--green:#2e9e5b;--red:#d64545;--card:#fff;--ink:#2b1a12}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:system-ui,sans-serif;background:var(--cream);color:var(--ink);height:100vh;display:flex;flex-direction:column}
+header{background:var(--brown);color:#fff;padding:10px 14px;font-weight:700;font-size:18px;display:flex;justify-content:space-between;align-items:center}
+main{flex:1;overflow:auto;padding:10px}
+nav{display:flex;background:#fff;border-top:2px solid #eadbc9}
+nav button{flex:1;padding:12px 0;border:0;background:none;font-size:15px;font-weight:600;color:#8a6a58}
+nav button.on{color:var(--brown);border-top:3px solid var(--pink);margin-top:-2px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(105px,1fr));gap:8px}
+.prod{background:var(--card);border:2px solid #eadbc9;border-radius:14px;padding:10px 4px;text-align:center;font-size:15px;font-weight:600;position:relative;min-height:92px}
+.prod:active{background:#ffe3ef}
+.prod .e{font-size:30px;display:block}
+.prod .p{color:var(--brown);font-weight:700;font-size:14px}
+.badge{position:absolute;top:4px;right:6px;background:var(--pink);color:#fff;border-radius:12px;min-width:24px;padding:1px 6px;font-size:14px}
+.cart{background:#fff;border-radius:14px;margin-top:10px;padding:10px;border:2px solid #eadbc9}
+.line{display:flex;align-items:center;gap:6px;padding:4px 0;font-size:15px}
+.line .n{flex:1}
+.line button{width:30px;height:30px;border-radius:50%;border:1px solid #ccb;background:#fff;font-size:18px}
+.total{display:flex;justify-content:space-between;font-size:24px;font-weight:800;margin:8px 0}
+input{width:100%;font-size:22px;padding:10px;border:2px solid #eadbc9;border-radius:10px}
+.row{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.chip{flex:1;min-width:60px;padding:10px 4px;border-radius:10px;border:2px solid var(--brown);background:#fff;font-weight:700;font-size:14px}
+.big{width:100%;padding:14px;border:0;border-radius:12px;font-size:18px;font-weight:800;color:#fff;background:var(--green);margin-top:6px}
+.big.gray{background:#b9a99c}.big:disabled{opacity:.4}
+.change{font-size:26px;font-weight:800;text-align:center;padding:8px;border-radius:10px;background:#e6f7ec;color:var(--green)}
+.change.bad{background:#fde8e8;color:var(--red)}
+.item{display:flex;gap:8px;align-items:center;background:#fff;border-radius:12px;padding:8px;margin-bottom:6px;border:1px solid #eadbc9}
+.item .n{flex:1;font-weight:600}
+.item button{border:0;border-radius:8px;padding:8px 10px;font-weight:600}
+.bar{height:14px;background:var(--pink);border-radius:7px}
+h3{margin:14px 0 6px}
+.kpi{display:flex;gap:8px}.kpi div{flex:1;background:#fff;border-radius:12px;padding:10px;text-align:center;border:2px solid #eadbc9}.kpi b{display:block;font-size:22px}
+.empty{color:#8a6a58;text-align:center;padding:30px 10px}
+.modal{position:fixed;inset:0;background:#000a;display:none;align-items:center;justify-content:center;padding:16px}
+.modal.show{display:flex}.modal>div{background:#fff;border-radius:16px;padding:16px;width:100%;max-width:380px}
+.modal input{margin:6px 0}
+.ok{background:var(--green);color:#fff;font-size:20px;font-weight:700;padding:30px;text-align:center;border-radius:16px}
+</style>
+</head>
+<body>
+<header><span>🍫 NovarePoS</span><span id="day"></span></header>
+<main id="main"></main>
+<nav>
+<button data-t="sell">🛒</button><button data-t="items">📦</button><button data-t="report">📊</button>
+</nav>
+<div class="modal" id="modal"><div id="mbody"></div></div>
+<script src="app.js"></script>
+</body>
+</html>
