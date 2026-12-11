@@ -1,11 +1,11 @@
 'use strict';
 const S = {
-  en:{sell:'Sell',items:'Products',report:'Reports',total:'Total',received:'Money received',change:'Change',charge:'Complete sale',clear:'Clear',exact:'Exact',
+  en:{sell:'Sell',items:'Products',report:'Reports',total:'Total',received:'Money received',change:'Change',charge:'Complete sale',clear:'Clear All',clearAmt:'Clear amount',exact:'Exact',
     short:'Missing',noItems:'No products yet. Go to Products and add some.',add:'+ Add product',name:'Name',price:'Price',emoji:'Emoji',save:'Save',cancel:'Cancel',
     edit:'Edit',del:'Delete',delQ:'Delete this product? Old sales stay in reports.',today:'Day',sales:'Sales',units:'Units',money:'Money',byProd:'By product',
     sold:'Sale saved!',tapAdd:'Tap products to add them',history:'Sales of the day',undo:'Remove',noSales:'No sales this day.',lang:'Español',best:'Best seller',
     delSale:'Remove this sale?',cart:'Sale'},
-  es:{sell:'Vender',items:'Productos',report:'Reportes',total:'Total',received:'Dinero recibido',change:'Vuelto',charge:'Cobrar',clear:'Limpiar',exact:'Exacto',
+  es:{sell:'Vender',items:'Productos',report:'Reportes',total:'Total',received:'Dinero recibido',change:'Vuelto',charge:'Cobrar',clear:'Limpiar todo',clearAmt:'Borrar monto',exact:'Exacto',
     short:'Falta',noItems:'Aún no hay productos. Ve a Productos y agrega.',add:'+ Agregar producto',name:'Nombre',price:'Precio',emoji:'Emoji',save:'Guardar',cancel:'Cancelar',
     edit:'Editar',del:'Borrar',delQ:'¿Borrar este producto? Las ventas viejas se quedan en reportes.',today:'Día',sales:'Ventas',units:'Unidades',money:'Dinero',byProd:'Por producto',
     sold:'¡Venta guardada!',tapAdd:'Toca los productos para sumar',history:'Ventas del día',undo:'Quitar',noSales:'Sin ventas este día.',lang:'English',best:'Más vendido',
@@ -29,7 +29,7 @@ const cartTotal=()=>items.reduce((a,i)=>a+(cart[i.id]||0)*i.price,0);
 
 function render(){
   document.querySelectorAll('nav button').forEach(b=>{b.classList.toggle('on',b.dataset.t===tab);b.textContent=({sell:'🛒 ',items:'📦 ',report:'📊 '})[b.dataset.t]+t(b.dataset.t)});
-  $('#day').textContent=new Date().toLocaleDateString(lang==='es'?'es-CR':'en-US',{weekday:'short',day:'numeric',month:'short'});
+  $('#lang').textContent=lang==='en'?'ES 🇨🇷':'EN 🇺🇸';$('#day').textContent=new Date().toLocaleDateString(lang==='es'?'es-CR':'en-US',{weekday:'short',day:'numeric',month:'short'});
   ({sell:rSell,items:rItems,report:rReport})[tab]();
 }
 
@@ -45,8 +45,8 @@ function rSell(){
   <div class="cart">${lines||`<div class="empty" style="padding:8px">${t('tapAdd')}</div>`}
     <div class="total"><span>${t('total')}</span><span>${money(total)}</span></div>
     <label>${t('received')}</label>
-    <input id="rec" inputmode="numeric" pattern="[0-9]*" value="${received}" placeholder="${CUR}0">
-    <div class="row">${[500,1000,2000,5000,10000,20000].map(v=>`<button class="chip" data-a="cash" data-v="${v}">${v>=1000?v/1000+'k':v}</button>`).join('')}
+    <div style="display:flex;gap:6px"><input id="rec" inputmode="numeric" pattern="[0-9]*" value="${received}" placeholder="${CUR}0"><button class="chip" style="flex:0 0 64px;border-color:var(--red);color:var(--red);font-size:20px" data-a="clramt" aria-label="${t('clearAmt')}">✕</button></div>
+    <div class="row">${[500,1000,2000,5000,10000,20000].map(v=>`<button class="chip" data-a="cash" data-add="1" data-v="${v}">${v>=1000?v/1000+'k':v}</button>`).join('')}
       <button class="chip" data-a="cash" data-v="${total}">${t('exact')}</button></div>
     ${total>0&&received!==''?`<div class="change ${diff<0?'bad':''}">${diff<0?t('short')+': '+money(-diff):t('change')+': '+money(diff)}</div>`:''}
     <button class="big" data-a="charge" ${total>0&&(received===''||diff>=0)?'':'disabled'}>${t('charge')}</button>
@@ -75,7 +75,7 @@ function rReport(){
     <div class="bar" style="width:${Math.max(4,r.m/max*100)}%"></div></div>`).join(''):`<div class="empty">${t('noSales')}</div>`}
   <h3>${t('history')}</h3>${ds.slice().reverse().map(s=>`<div class="item"><span class="n">${new Date(s.ts).toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'})} — ${s.lines.map(l=>l.qty+'× '+esc(l.name)).join(', ')}</span>
     <b>${money(s.total)}</b><button data-a="rmsale" data-id="${s.id}">${t('undo')}</button></div>`).join('')}
-  <button class="big gray" data-a="lang" style="margin-top:14px">${t('lang')}</button>`;
+`;
   $('#rd').onchange=e=>{repDay=e.target.value||dayKey(new Date());rReport()};
 }
 
@@ -95,7 +95,8 @@ document.addEventListener('click',e=>{
   const a=b.dataset.a,id=+b.dataset.id;
   if(a==='inc'){cart[id]=(cart[id]||0)+1;rSell()}
   else if(a==='dec'){cart[id]=(cart[id]||0)-1;if(cart[id]<=0)delete cart[id];rSell()}
-  else if(a==='cash'){received=String(b.dataset.v);rSell()}
+  else if(a==='cash'){received=String(b.dataset.add?(parseInt(received||'0',10)+ +b.dataset.v):b.dataset.v);rSell()}
+  else if(a==='clramt'){received='';rSell()}
   else if(a==='clear'){cart={};received='';rSell()}
   else if(a==='charge'){
     const total=cartTotal(),rec=parseInt(received||'0',10);
