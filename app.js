@@ -3,21 +3,37 @@ const S = {
   en:{sell:'Sell',items:'Products',report:'Reports',total:'Total',received:'Money received',change:'Change',charge:'Complete sale',clear:'Clear All',clearAmt:'Clear amount',exact:'Exact',
     short:'Missing',noItems:'No products yet. Go to Products and add some.',add:'+ Add product',name:'Name',price:'Price',emoji:'Emoji',save:'Save',cancel:'Cancel',
     edit:'Edit',del:'Delete',delQ:'Delete this product? Old sales stay in reports.',today:'Day',sales:'Sales',units:'Units',money:'Money',byProd:'By product',
-    sold:'Sale saved!',tapAdd:'Tap products to add them',history:'Sales of the day',undo:'Remove',noSales:'No sales this day.',lang:'Español',best:'Best seller',
+    sold:'Sale saved!',tapAdd:'Tap products to add them',history:'Sales of the day',undo:'Remove',noSales:'No sales this day.',lang:'Español',users:'Users',userId:'User ID',code:'Code',login:'Sign in',logout:'Sign out',createFirst:'Create the first user (admin)',confirm:'Repeat code',create:'Create user',bad:'Wrong ID or code',locked:'Too many tries. Wait',codesDiff:'Codes do not match',codeShort:'Code needs 4+ characters',idShort:'ID needs 3+ characters',exists:'That ID already exists',admin:'Admin',newUser:'+ New user',resetCode:'Change code',newCode:'New code',myAccount:'My account',delUserQ:'Delete this user and ALL their products and sales?',ok:'Done',asAdmin:'Make admin',lastAdmin:'Cannot remove the last admin',best:'Best seller',
     delSale:'Remove this sale?',cart:'Sale'},
   es:{sell:'Vender',items:'Productos',report:'Reportes',total:'Total',received:'Dinero recibido',change:'Vuelto',charge:'Cobrar',clear:'Limpiar todo',clearAmt:'Borrar monto',exact:'Exacto',
     short:'Falta',noItems:'Aún no hay productos. Ve a Productos y agrega.',add:'+ Agregar producto',name:'Nombre',price:'Precio',emoji:'Emoji',save:'Guardar',cancel:'Cancelar',
     edit:'Editar',del:'Borrar',delQ:'¿Borrar este producto? Las ventas viejas se quedan en reportes.',today:'Día',sales:'Ventas',units:'Unidades',money:'Dinero',byProd:'Por producto',
-    sold:'¡Venta guardada!',tapAdd:'Toca los productos para sumar',history:'Ventas del día',undo:'Quitar',noSales:'Sin ventas este día.',lang:'English',best:'Más vendido',
+    sold:'¡Venta guardada!',tapAdd:'Toca los productos para sumar',history:'Ventas del día',undo:'Quitar',noSales:'Sin ventas este día.',lang:'English',users:'Usuarios',userId:'ID de usuario',code:'Código',login:'Entrar',logout:'Salir',createFirst:'Crea el primer usuario (admin)',confirm:'Repite el código',create:'Crear usuario',bad:'ID o código incorrecto',locked:'Muchos intentos. Espera',codesDiff:'Los códigos no coinciden',codeShort:'El código necesita 4+ caracteres',idShort:'El ID necesita 3+ caracteres',exists:'Ese ID ya existe',admin:'Admin',newUser:'+ Nuevo usuario',resetCode:'Cambiar código',newCode:'Código nuevo',myAccount:'Mi cuenta',delUserQ:'¿Borrar este usuario y TODOS sus productos y ventas?',ok:'Listo',asAdmin:'Hacer admin',lastAdmin:'No se puede quitar el último admin',best:'Más vendido',
     delSale:'¿Quitar esta venta?',cart:'Venta'}
 };
 const CUR='₡';
 const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}};
 const save=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
-let items=load('pos.items',[
+const DEFAULT_ITEMS=[
   {id:1,name:'Hot chocolate',price:1000,emoji:'☕'},
-  {id:2,name:'Candy',price:300,emoji:'🍬'}]);
-let sales=load('pos.sales',[]);
+  {id:2,name:'Candy',price:300,emoji:'🍬'}];
+let users=load('pos.users',[]);
+let user=null, items=[], sales=[];
+const K=k=>'pos.u.'+user.id+'.'+k;
+function enter(u){
+  user=u;sessionStorage.setItem('pos.session',u.id);
+  items=load(K('items'),DEFAULT_ITEMS.map(x=>({...x})));sales=load(K('sales'),[]);
+  cart={};received='';tab='sell';
+}
+function leave(){user=null;items=[];sales=[];sessionStorage.removeItem('pos.session');cart={};received=''}
+async function hashCode(code,salt){
+  const k=await crypto.subtle.importKey('raw',new TextEncoder().encode(code),'PBKDF2',false,['deriveBits']);
+  const b=await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:new TextEncoder().encode(salt),iterations:150000},k,256);
+  return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');
+}
+const newSalt=()=>[...crypto.getRandomValues(new Uint8Array(16))].map(x=>x.toString(16).padStart(2,'0')).join('');
+async function makeUser(id,code,admin){const salt=newSalt();return{id,salt,hash:await hashCode(code,salt),admin}}
+const normId=v=>v.trim().toLowerCase().replace(/[^a-z0-9._-]/g,'');
 let lang=load('pos.lang','en');
 let tab='sell', cart={}, received='', repDay=dayKey(new Date());
 const t=k=>S[lang][k];
@@ -28,9 +44,12 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',
 const cartTotal=()=>items.reduce((a,i)=>a+(cart[i.id]||0)*i.price,0);
 
 function render(){
-  document.querySelectorAll('nav button').forEach(b=>{b.classList.toggle('on',b.dataset.t===tab);b.textContent=({sell:'🛒 ',items:'📦 ',report:'📊 '})[b.dataset.t]+t(b.dataset.t)});
+  $('nav').style.display=user?'flex':'none';
+  $('#who').textContent=user?'👤 '+user.id:'';$('#out').style.display=user?'':'none';$('#out').textContent=t('logout');
+  if(!user){$('#lang').textContent=lang==='en'?'ES 🇨🇷':'EN 🇺🇸';return rAuth()}
+  document.querySelectorAll('nav button').forEach(b=>{b.classList.toggle('on',b.dataset.t===tab);b.textContent=({sell:'🛒 ',items:'📦 ',report:'📊 ',users:'👤 '})[b.dataset.t]+t(b.dataset.t)});
   $('#lang').textContent=lang==='en'?'ES 🇨🇷':'EN 🇺🇸';$('#day').textContent=new Date().toLocaleDateString(lang==='es'?'es-CR':'en-US',{weekday:'short',day:'numeric',month:'short'});
-  ({sell:rSell,items:rItems,report:rReport})[tab]();
+  ({sell:rSell,items:rItems,report:rReport,users:rUsers})[tab]();
 }
 
 function rSell(){
@@ -79,6 +98,37 @@ function rReport(){
   $('#rd').onchange=e=>{repDay=e.target.value||dayKey(new Date());rReport()};
 }
 
+let msg='';
+function rAuth(){
+  const first=!users.length;
+  $('#main').innerHTML=`<div class="cart" style="max-width:380px;margin:30px auto"><h3 style="margin-top:0">🍫 NovarePoS</h3>
+  ${first?`<p>${t('createFirst')}</p>`:''}
+  <label>${t('userId')}</label><input id="au" autocomplete="username" autocapitalize="none">
+  <label>${t('code')}</label><input id="ac" type="password" autocomplete="${first?'new-password':'current-password'}">
+  ${first?`<label>${t('confirm')}</label><input id="ac2" type="password" autocomplete="new-password">`:''}
+  <div style="color:var(--red);min-height:22px;margin:6px 0" id="amsg">${msg}</div>
+  <button class="big" data-a="${first?'firstuser':'login'}">${first?t('create'):t('login')}</button></div>`;
+  $('#main').onkeydown=e=>{if(e.key==='Enter'){const b=$('#main .big');b&&b.click()}};
+  msg='';
+}
+function rUsers(){
+  const admin=user.admin;
+  $('#main').innerHTML=`<h3 style="margin-top:0">${t('myAccount')}: ${esc(user.id)} ${admin?'<small>('+t('admin')+')</small>':''}</h3>
+  <button class="big gray" data-a="chcode" data-id="${esc(user.id)}" style="margin-top:0">${t('resetCode')}</button>
+  ${admin?`<h3>${t('users')}</h3><button class="big" data-a="newuser" style="margin-top:0">${t('newUser')}</button><div style="height:8px"></div>`+
+  users.map(u=>`<div class="item"><span class="n">👤 ${esc(u.id)} ${u.admin?'<small>('+t('admin')+')</small>':''}</span>
+    <button data-a="chcode" data-id="${esc(u.id)}">${t('resetCode')}</button>${u.id!==user.id?`<button style="background:#fde8e8;color:var(--red)" data-a="deluser" data-id="${esc(u.id)}">${t('del')}</button>`:''}</div>`).join(''):''}`;
+}
+function codeForm(title,withId,withAdmin){
+  modal(`<h3 style="margin-top:0">${title}</h3>
+  ${withId?`<input id="mu" placeholder="${t('userId')}" autocapitalize="none">`:''}
+  <input id="mc" type="password" placeholder="${t('code')}"><input id="mc2" type="password" placeholder="${t('confirm')}">
+  ${withAdmin?`<label><input type="checkbox" id="ma" style="width:auto"> ${t('asAdmin')}</label>`:''}
+  <div id="mmsg" style="color:var(--red);min-height:22px"></div>
+  <button class="big" data-a="${withId?'usave':'csave'}" data-id="${esc(title)}">${t('save')}</button><button class="big gray" data-a="mclose">${t('cancel')}</button>`);
+}
+let codeTarget=null;
+function checkCode(c,c2){if(c.length<4)return t('codeShort');if(c!==c2)return t('codesDiff');return''}
 function modal(html){$('#mbody').innerHTML=html;$('#modal').classList.add('show')}
 const closeModal=()=>$('#modal').classList.remove('show');
 function form(it){
@@ -89,10 +139,47 @@ function form(it){
   <button class="big" data-a="fsave" data-id="${it?it.id:''}">${t('save')}</button><button class="big gray" data-a="mclose">${t('cancel')}</button>`);
 }
 
-document.addEventListener('click',e=>{
+document.addEventListener('click',async e=>{
   const b=e.target.closest('[data-t],[data-a]');if(!b)return;
   if(b.dataset.t){tab=b.dataset.t;render();return}
-  const a=b.dataset.a,id=+b.dataset.id;
+  const a=b.dataset.a,id=+b.dataset.id,sid=b.dataset.id;
+  if(a==='firstuser'||a==='login'){
+    const uid=normId($('#au').value),c=$('#ac').value;
+    if(a==='firstuser'){
+      const err=uid.length<3?t('idShort'):checkCode(c,$('#ac2').value);
+      if(err){$('#amsg').textContent=err;return}
+      const u=await makeUser(uid,c,true);users=[u];save('pos.users',users);
+      // move any data saved before the user module existed to this user
+      for(const k of ['items','sales']){const old=localStorage.getItem('pos.'+k);if(old){localStorage.setItem('pos.u.'+uid+'.'+k,old);localStorage.removeItem('pos.'+k)}}
+      enter(u);render();return;
+    }
+    const lock=load('pos.lock',{n:0,until:0});
+    if(Date.now()<lock.until){$('#amsg').textContent=t('locked')+' '+Math.ceil((lock.until-Date.now())/1000)+'s';return}
+    const u=users.find(x=>x.id===uid);
+    if(u&&await hashCode(c,u.salt)===u.hash){save('pos.lock',{n:0,until:0});enter(u);render();return}
+    lock.n++;if(lock.n>=5){lock.until=Date.now()+30000;lock.n=0}save('pos.lock',lock);
+    $('#amsg').textContent=t('bad');return;
+  }
+  if(a==='logout'){leave();render();return}
+  if(a==='newuser'){codeForm(t('newUser'),true,true);return}
+  if(a==='chcode'){codeTarget=sid;codeForm(t('resetCode')+': '+sid,false,false);return}
+  if(a==='usave'){
+    const uid=normId($('#mu').value),c=$('#mc').value;
+    const err=uid.length<3?t('idShort'):users.some(x=>x.id===uid)?t('exists'):checkCode(c,$('#mc2').value);
+    if(err){$('#mmsg').textContent=err;return}
+    users.push(await makeUser(uid,c,$('#ma').checked));save('pos.users',users);closeModal();rUsers();return;
+  }
+  if(a==='csave'){
+    const c=$('#mc').value,err=checkCode(c,$('#mc2').value);if(err){$('#mmsg').textContent=err;return}
+    const u=users.find(x=>x.id===codeTarget);if(!u||!(user.admin||u.id===user.id))return;
+    u.salt=newSalt();u.hash=await hashCode(c,u.salt);save('pos.users',users);closeModal();rUsers();return;
+  }
+  if(a==='deluser'){
+    if(!user.admin||sid===user.id)return;
+    if(confirm(t('delUserQ'))){users=users.filter(x=>x.id!==sid);save('pos.users',users);
+      ['items','sales'].forEach(k=>localStorage.removeItem('pos.u.'+sid+'.'+k));rUsers()}
+    return;
+  }
   if(a==='inc'){cart[id]=(cart[id]||0)+1;rSell()}
   else if(a==='dec'){cart[id]=(cart[id]||0)-1;if(cart[id]<=0)delete cart[id];rSell()}
   else if(a==='cash'){received=String(b.dataset.add?(parseInt(received||'0',10)+ +b.dataset.v):b.dataset.v);rSell()}
@@ -101,22 +188,23 @@ document.addEventListener('click',e=>{
   else if(a==='charge'){
     const total=cartTotal(),rec=parseInt(received||'0',10);
     const lines=items.filter(i=>cart[i.id]).map(i=>({id:i.id,name:i.name,emoji:i.emoji,price:i.price,qty:cart[i.id]}));
-    sales.push({id:Date.now(),ts:Date.now(),lines,total,received:rec,change:rec-total});save('pos.sales',sales);
+    sales.push({id:Date.now(),ts:Date.now(),lines,total,received:rec,change:rec-total});save(K('sales'),sales);
     modal(`<div class="ok">✅ ${t('sold')}<br><br>${t('change')}: ${money(rec-total)}</div>`);
     cart={};received='';setTimeout(()=>{closeModal();render()},2200);
   }
   else if(a==='new')form(null);
   else if(a==='edit')form(items.find(i=>i.id===id));
-  else if(a==='del'){if(confirm(t('delQ'))){items=items.filter(i=>i.id!==id);delete cart[id];save('pos.items',items);rItems()}}
+  else if(a==='del'){if(confirm(t('delQ'))){items=items.filter(i=>i.id!==id);delete cart[id];save(K('items'),items);rItems()}}
   else if(a==='mclose')closeModal();
   else if(a==='fsave'){
     const name=$('#fn').value.trim(),price=parseInt($('#fp').value.replace(/\D/g,''),10),emoji=$('#fe').value.trim()||'🍬';
     if(!name||!(price>=0))return;
     if(id){Object.assign(items.find(i=>i.id===id),{name,price,emoji})}else items.push({id:Date.now(),name,price,emoji});
-    save('pos.items',items);closeModal();rItems();
+    save(K('items'),items);closeModal();rItems();
   }
-  else if(a==='rmsale'){if(confirm(t('delSale'))){sales=sales.filter(s=>s.id!==id);save('pos.sales',sales);rReport()}}
+  else if(a==='rmsale'){if(confirm(t('delSale'))){sales=sales.filter(s=>s.id!==id);save(K('sales'),sales);rReport()}}
   else if(a==='lang'){lang=lang==='en'?'es':'en';save('pos.lang',lang);render()}
 });
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
+{const sid=sessionStorage.getItem('pos.session'),u=users.find(x=>x.id===sid);if(u)enter(u)}
 render();

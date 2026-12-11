@@ -30,6 +30,16 @@ Live: https://rafarodra.github.io/NovarePoS/
 - Bar chart per product with units and money, sorted by money. The best seller gets a 🏆.
 - List of the day's sales with time and items. A sale made by mistake can be removed.
 
+### Users and sign-in
+- Sign in with a user ID and a code (4 or more characters).
+- The first time the app opens, you create the first user. That user is the admin.
+- The admin can add users, change anyone's code and delete users. Every user can change their own code.
+- Each user has their own products and sales. Users do not see each other's data.
+- Codes are stored as salted hashes (PBKDF2), never as plain text.
+- After 5 wrong tries, sign-in waits 30 seconds.
+- The app asks for sign-in again when it is closed and reopened. "Sign out" is in the top bar.
+- This is a lock for casual use. It runs on the phone, so it does not stop someone who has the phone and technical skill. If the admin forgets the code, the only fix is clearing the site data, which erases everything.
+
 ### General
 - English and Spanish. Use the ES / EN button in the top bar.
 - Currency is Costa Rican colones (₡).
@@ -44,6 +54,7 @@ Live: https://rafarodra.github.io/NovarePoS/
 ## Limits
 - Data lives on one phone. Clearing Chrome's site data or losing the phone erases the history. There is no backup or export yet.
 - Sales are not linked between devices.
+- Users are local to each phone. They are not shared between devices.
 - No stock counts, discounts or receipts.
 
 ## Files
