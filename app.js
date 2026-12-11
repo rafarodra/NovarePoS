@@ -3,12 +3,12 @@ const S = {
   en:{sell:'Sell',items:'Products',report:'Reports',total:'Total',received:'Money received',change:'Change',charge:'Complete sale',clear:'Clear All',clearAmt:'Clear amount',exact:'Exact',
     short:'Missing',noItems:'No products yet. Go to Products and add some.',add:'+ Add product',name:'Name',price:'Price',emoji:'Emoji',save:'Save',cancel:'Cancel',
     edit:'Edit',del:'Delete',delQ:'Delete this product? Old sales stay in reports.',today:'Day',sales:'Sales',units:'Units',money:'Money',byProd:'By product',
-    sold:'Sale saved!',tapAdd:'Tap products to add them',history:'Sales of the day',undo:'Remove',noSales:'No sales this day.',lang:'Español',payCash:'Cash',paySinpe:'SINPE',payType:'Payment',sinpeNote:'SINPE transfer for the exact total. No change.',exactAmt:'Exact amount',cashSales:'Cash sales',sinpeSales:'SINPE sales (in bank)',byPay:'By payment',startBal:'Starting balance',setStart:'Set starting balance for today',inTill:'Cash in till',startHint:'Money in the till before the first sale',dayShown:'Sales of all users',backup:'Backup',exportB:'Export backup',importB:'Import backup',lastExp:'Last export',never:'never',merge:'Merge (keep what I have, add what is missing)',replaceAll:'Replace everything with the backup',badFile:'This file is not a valid NovarePoS backup',imported:'Backup imported',replQ:'Replace ALL data on this phone with the backup?',restore:'Restore from a backup file',noAdmin:'Backup has no admin user',allUsers:'All users',users:'Users',userId:'User ID',code:'Code',login:'Sign in',logout:'Sign out',createFirst:'Create the first user (admin)',confirm:'Repeat code',create:'Create user',bad:'Wrong ID or code',locked:'Too many tries. Wait',codesDiff:'Codes do not match',codeShort:'Code needs 4+ characters',idShort:'ID needs 3+ characters',exists:'That ID already exists',admin:'Admin',newUser:'+ New user',resetCode:'Change code',newCode:'New code',myAccount:'My account',delUserQ:'Delete this user and ALL their products and sales?',ok:'Done',asAdmin:'Make admin',lastAdmin:'Cannot remove the last admin',best:'Best seller',
+    sold:'Sale saved!',tapAdd:'Tap products to add them',history:'Sales of the day',undo:'Remove',noSales:'No sales this day.',lang:'Español',pickPay:'Pick Cash or SINPE to continue',payCash:'Cash',paySinpe:'SINPE',payType:'Payment',sinpeNote:'SINPE transfer for the exact total. No change.',exactAmt:'Exact amount',cashSales:'Cash sales',sinpeSales:'SINPE sales (in bank)',byPay:'By payment',startBal:'Starting balance',setStart:'Set starting balance for today',inTill:'Cash in till',startHint:'Money in the till before the first sale',dayShown:'Sales of all users',backup:'Backup',exportB:'Export backup',importB:'Import backup',lastExp:'Last export',never:'never',merge:'Merge (keep what I have, add what is missing)',replaceAll:'Replace everything with the backup',badFile:'This file is not a valid NovarePoS backup',imported:'Backup imported',replQ:'Replace ALL data on this phone with the backup?',restore:'Restore from a backup file',noAdmin:'Backup has no admin user',allUsers:'All users',users:'Users',userId:'User ID',code:'Code',login:'Sign in',logout:'Sign out',createFirst:'Create the first user (admin)',confirm:'Repeat code',create:'Create user',bad:'Wrong ID or code',locked:'Too many tries. Wait',codesDiff:'Codes do not match',codeShort:'Code needs 4+ characters',idShort:'ID needs 3+ characters',exists:'That ID already exists',admin:'Admin',newUser:'+ New user',resetCode:'Change code',newCode:'New code',myAccount:'My account',delUserQ:'Delete this user and ALL their products and sales?',ok:'Done',asAdmin:'Make admin',lastAdmin:'Cannot remove the last admin',best:'Best seller',
     delSale:'Remove this sale?',cart:'Sale'},
   es:{sell:'Vender',items:'Productos',report:'Reportes',total:'Total',received:'Dinero recibido',change:'Vuelto',charge:'Cobrar',clear:'Limpiar todo',clearAmt:'Borrar monto',exact:'Exacto',
     short:'Falta',noItems:'Aún no hay productos. Ve a Productos y agrega.',add:'+ Agregar producto',name:'Nombre',price:'Precio',emoji:'Emoji',save:'Guardar',cancel:'Cancelar',
     edit:'Editar',del:'Borrar',delQ:'¿Borrar este producto? Las ventas viejas se quedan en reportes.',today:'Día',sales:'Ventas',units:'Unidades',money:'Dinero',byProd:'Por producto',
-    sold:'¡Venta guardada!',tapAdd:'Toca los productos para sumar',history:'Ventas del día',undo:'Quitar',noSales:'Sin ventas este día.',lang:'English',payCash:'Efectivo',paySinpe:'SINPE',payType:'Pago',sinpeNote:'Transferencia SINPE por el total exacto. Sin vuelto.',exactAmt:'Monto exacto',cashSales:'Ventas en efectivo',sinpeSales:'Ventas SINPE (en banco)',byPay:'Por tipo de pago',startBal:'Saldo inicial',setStart:'Pon el saldo inicial de hoy',inTill:'Efectivo en caja',startHint:'Dinero en la caja antes de la primera venta',dayShown:'Ventas de todos los usuarios',backup:'Copia de seguridad',exportB:'Exportar copia',importB:'Importar copia',lastExp:'Última copia',never:'nunca',merge:'Combinar (mantener lo mío, agregar lo que falta)',replaceAll:'Reemplazar todo con la copia',badFile:'Este archivo no es una copia válida de NovarePoS',imported:'Copia importada',replQ:'¿Reemplazar TODOS los datos de este teléfono con la copia?',restore:'Restaurar desde un archivo de copia',noAdmin:'La copia no tiene un usuario admin',allUsers:'Todos los usuarios',users:'Usuarios',userId:'ID de usuario',code:'Código',login:'Entrar',logout:'Salir',createFirst:'Crea el primer usuario (admin)',confirm:'Repite el código',create:'Crear usuario',bad:'ID o código incorrecto',locked:'Muchos intentos. Espera',codesDiff:'Los códigos no coinciden',codeShort:'El código necesita 4+ caracteres',idShort:'El ID necesita 3+ caracteres',exists:'Ese ID ya existe',admin:'Admin',newUser:'+ Nuevo usuario',resetCode:'Cambiar código',newCode:'Código nuevo',myAccount:'Mi cuenta',delUserQ:'¿Borrar este usuario y TODOS sus productos y ventas?',ok:'Listo',asAdmin:'Hacer admin',lastAdmin:'No se puede quitar el último admin',best:'Más vendido',
+    sold:'¡Venta guardada!',tapAdd:'Toca los productos para sumar',history:'Ventas del día',undo:'Quitar',noSales:'Sin ventas este día.',lang:'English',pickPay:'Elige Efectivo o SINPE para continuar',payCash:'Efectivo',paySinpe:'SINPE',payType:'Pago',sinpeNote:'Transferencia SINPE por el total exacto. Sin vuelto.',exactAmt:'Monto exacto',cashSales:'Ventas en efectivo',sinpeSales:'Ventas SINPE (en banco)',byPay:'Por tipo de pago',startBal:'Saldo inicial',setStart:'Pon el saldo inicial de hoy',inTill:'Efectivo en caja',startHint:'Dinero en la caja antes de la primera venta',dayShown:'Ventas de todos los usuarios',backup:'Copia de seguridad',exportB:'Exportar copia',importB:'Importar copia',lastExp:'Última copia',never:'nunca',merge:'Combinar (mantener lo mío, agregar lo que falta)',replaceAll:'Reemplazar todo con la copia',badFile:'Este archivo no es una copia válida de NovarePoS',imported:'Copia importada',replQ:'¿Reemplazar TODOS los datos de este teléfono con la copia?',restore:'Restaurar desde un archivo de copia',noAdmin:'La copia no tiene un usuario admin',allUsers:'Todos los usuarios',users:'Usuarios',userId:'ID de usuario',code:'Código',login:'Entrar',logout:'Salir',createFirst:'Crea el primer usuario (admin)',confirm:'Repite el código',create:'Crear usuario',bad:'ID o código incorrecto',locked:'Muchos intentos. Espera',codesDiff:'Los códigos no coinciden',codeShort:'El código necesita 4+ caracteres',idShort:'El ID necesita 3+ caracteres',exists:'Ese ID ya existe',admin:'Admin',newUser:'+ Nuevo usuario',resetCode:'Cambiar código',newCode:'Código nuevo',myAccount:'Mi cuenta',delUserQ:'¿Borrar este usuario y TODOS sus productos y ventas?',ok:'Listo',asAdmin:'Hacer admin',lastAdmin:'No se puede quitar el último admin',best:'Más vendido',
     delSale:'¿Quitar esta venta?',cart:'Venta'}
 };
 const CUR='₡';
@@ -23,7 +23,7 @@ const K=k=>'pos.u.'+user.id+'.'+k;
 function enter(u){
   user=u;sessionStorage.setItem('pos.session',u.id);
   items=load('pos.items',DEFAULT_ITEMS.map(x=>({...x})));sales=load('pos.sales',[]);
-  cart={};received='';payType='cash';tab='sell';
+  cart={};received='';payType='';tab='sell';
 }
 function migrateItems(){ // one time: merge per-user product lists into one shared list
   if(!users.length||localStorage.getItem('pos.itemsShared'))return;
@@ -50,7 +50,7 @@ const newSalt=()=>[...crypto.getRandomValues(new Uint8Array(16))].map(x=>x.toStr
 async function makeUser(id,code,admin){const salt=newSalt();return{id,salt,hash:await hashCode(code,salt),admin}}
 const normId=v=>v.trim().toLowerCase().replace(/[^a-z0-9._-]/g,'');
 let lang=load('pos.lang','en');
-let payType='cash', repUser='', tab='sell', cart={}, received='', repDay=dayKey(new Date());
+let payType='', repUser='', tab='sell', cart={}, received='', repDay=dayKey(new Date());
 const t=k=>S[lang][k];
 const $=s=>document.querySelector(s);
 const money=n=>CUR+Math.round(n).toLocaleString('en-US');
@@ -91,7 +91,8 @@ function rSell(){
   <div class="cart">${lines||`<div class="empty" style="padding:8px">${t('tapAdd')}</div>`}
     <div class="total"><span>${t('total')}</span><span>${money(total)}</span></div>
     <div class="row"><button class="chip" data-a="pay" data-v="cash" style="${payType==='cash'?'background:var(--brown);color:#fff':''}">💵 ${t('payCash')}</button><button class="chip" data-a="pay" data-v="sinpe" style="${payType==='sinpe'?'background:var(--brown);color:#fff':''}">📲 ${t('paySinpe')}</button></div>
-    ${payType==='sinpe'?`<div class="change" style="font-size:16px;background:#e8f0fe;color:#1a56c4">${t('sinpeNote')}</div>
+    ${!payType?`<div class="change bad" style="font-size:16px">${t('pickPay')}</div>
+    <button class="big" disabled>${t('charge')}</button><button class="big gray" data-a="clear">${t('clear')}</button></div>`:payType==='sinpe'?`<div class="change" style="font-size:16px;background:#e8f0fe;color:#1a56c4">${t('sinpeNote')}</div>
     <button class="big" data-a="charge" ${total>0?'':'disabled'}>${t('charge')}</button><button class="big gray" data-a="clear">${t('clear')}</button></div>`:`
     <label>${t('received')}</label>
     <div style="display:flex;gap:6px"><input id="rec" inputmode="numeric" pattern="[0-9]*" value="${received}" placeholder="${CUR}0"><button class="chip" style="flex:0 0 64px;border-color:var(--red);color:var(--red);font-size:20px" data-a="clramt" aria-label="${t('clearAmt')}">✕</button></div>
@@ -266,14 +267,15 @@ document.addEventListener('click',async e=>{
   else if(a==='dec'){cart[id]=(cart[id]||0)-1;if(cart[id]<=0)delete cart[id];rSell()}
   else if(a==='cash'){received=String(b.dataset.add?(parseInt(received||'0',10)+ +b.dataset.v):b.dataset.v);rSell()}
   else if(a==='clramt'){received='';rSell()}
-  else if(a==='clear'){cart={};received='';payType='cash';rSell()}
+  else if(a==='clear'){cart={};received='';payType='';rSell()}
   else if(a==='pay'){payType=b.dataset.v;rSell()}
   else if(a==='charge'){
+    if(!payType||cartTotal()<=0)return;
     const total=cartTotal(),sinpe=payType==='sinpe',rec=sinpe?total:parseInt(received||'0',10);
     const lines=items.filter(i=>cart[i.id]).map(i=>({id:i.id,name:i.name,emoji:i.emoji,price:i.price,qty:cart[i.id]}));
     sales=load('pos.sales',[]);sales.push({id:Date.now(),ts:Date.now(),by:user.id,pay:payType,lines,total,received:rec,change:rec-total});save('pos.sales',sales);
     modal(`<div class="ok">✅ ${t('sold')}<br><br>${sinpe?'📲 '+t('paySinpe'):t('change')+': '+money(rec-total)}</div>`);
-    cart={};received='';payType='cash';setTimeout(()=>{closeModal();render()},2200);
+    cart={};received='';payType='';setTimeout(()=>{closeModal();render()},2200);
   }
   else if(a==='new')form(null);
   else if(a==='edit')form(items.find(i=>i.id===id));

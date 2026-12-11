@@ -15,9 +15,9 @@ Live: https://rafarodra.github.io/NovarePoS/
   - The quick buttons add up. Tapping 1k three times gives ₡3,000.
   - "Exact" sets the amount to the total.
   - The ✕ button next to the amount clears only the amount.
-- Choose the payment type: 💵 Cash or 📲 SINPE (Costa Rican bank transfer). The default is Cash.
+- Choose the payment type: 💵 Cash or 📲 SINPE (Costa Rican bank transfer). There is no default: the sale cannot be completed until one is picked.
   - SINPE sales are for the exact total, with no money-received step and no change.
-  - Each sale saves its payment type. Reports show it on every sale. Old sales count as cash.
+  - Each sale saves its payment type. Reports show it on every sale. Sales saved before this feature count as cash.
 - For cash, the app shows the change to give back, or how much money is still missing.
 - "Complete sale" is enabled only when the money received covers the total. It saves the sale and shows the change.
 - "Clear All" empties the current sale (items and amount). It never deletes products.
