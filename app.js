@@ -3,12 +3,12 @@ const S = {
   en:{sell:'Sell',items:'Products',report:'Reports',total:'Total',received:'Money received',change:'Change',charge:'Complete sale',clear:'Clear All',clearAmt:'Clear amount',exact:'Exact',
     short:'Missing',noItems:'No products yet. Go to Products and add some.',add:'+ Add product',name:'Name',price:'Price',emoji:'Emoji',save:'Save',cancel:'Cancel',
     edit:'Edit',del:'Delete',delQ:'Delete this product? Old sales stay in reports.',today:'Day',sales:'Sales',units:'Units',money:'Money',byProd:'By product',
-    sold:'Sale saved!',tapAdd:'Tap products to add them',history:'Sales of the day',undo:'Remove',noSales:'No sales this day.',lang:'Español',allUsers:'All users',users:'Users',userId:'User ID',code:'Code',login:'Sign in',logout:'Sign out',createFirst:'Create the first user (admin)',confirm:'Repeat code',create:'Create user',bad:'Wrong ID or code',locked:'Too many tries. Wait',codesDiff:'Codes do not match',codeShort:'Code needs 4+ characters',idShort:'ID needs 3+ characters',exists:'That ID already exists',admin:'Admin',newUser:'+ New user',resetCode:'Change code',newCode:'New code',myAccount:'My account',delUserQ:'Delete this user and ALL their products and sales?',ok:'Done',asAdmin:'Make admin',lastAdmin:'Cannot remove the last admin',best:'Best seller',
+    sold:'Sale saved!',tapAdd:'Tap products to add them',history:'Sales of the day',undo:'Remove',noSales:'No sales this day.',lang:'Español',backup:'Backup',exportB:'Export backup',importB:'Import backup',lastExp:'Last export',never:'never',merge:'Merge (keep what I have, add what is missing)',replaceAll:'Replace everything with the backup',badFile:'This file is not a valid NovarePoS backup',imported:'Backup imported',replQ:'Replace ALL data on this phone with the backup?',restore:'Restore from a backup file',noAdmin:'Backup has no admin user',allUsers:'All users',users:'Users',userId:'User ID',code:'Code',login:'Sign in',logout:'Sign out',createFirst:'Create the first user (admin)',confirm:'Repeat code',create:'Create user',bad:'Wrong ID or code',locked:'Too many tries. Wait',codesDiff:'Codes do not match',codeShort:'Code needs 4+ characters',idShort:'ID needs 3+ characters',exists:'That ID already exists',admin:'Admin',newUser:'+ New user',resetCode:'Change code',newCode:'New code',myAccount:'My account',delUserQ:'Delete this user and ALL their products and sales?',ok:'Done',asAdmin:'Make admin',lastAdmin:'Cannot remove the last admin',best:'Best seller',
     delSale:'Remove this sale?',cart:'Sale'},
   es:{sell:'Vender',items:'Productos',report:'Reportes',total:'Total',received:'Dinero recibido',change:'Vuelto',charge:'Cobrar',clear:'Limpiar todo',clearAmt:'Borrar monto',exact:'Exacto',
     short:'Falta',noItems:'Aún no hay productos. Ve a Productos y agrega.',add:'+ Agregar producto',name:'Nombre',price:'Precio',emoji:'Emoji',save:'Guardar',cancel:'Cancelar',
     edit:'Editar',del:'Borrar',delQ:'¿Borrar este producto? Las ventas viejas se quedan en reportes.',today:'Día',sales:'Ventas',units:'Unidades',money:'Dinero',byProd:'Por producto',
-    sold:'¡Venta guardada!',tapAdd:'Toca los productos para sumar',history:'Ventas del día',undo:'Quitar',noSales:'Sin ventas este día.',lang:'English',allUsers:'Todos los usuarios',users:'Usuarios',userId:'ID de usuario',code:'Código',login:'Entrar',logout:'Salir',createFirst:'Crea el primer usuario (admin)',confirm:'Repite el código',create:'Crear usuario',bad:'ID o código incorrecto',locked:'Muchos intentos. Espera',codesDiff:'Los códigos no coinciden',codeShort:'El código necesita 4+ caracteres',idShort:'El ID necesita 3+ caracteres',exists:'Ese ID ya existe',admin:'Admin',newUser:'+ Nuevo usuario',resetCode:'Cambiar código',newCode:'Código nuevo',myAccount:'Mi cuenta',delUserQ:'¿Borrar este usuario y TODOS sus productos y ventas?',ok:'Listo',asAdmin:'Hacer admin',lastAdmin:'No se puede quitar el último admin',best:'Más vendido',
+    sold:'¡Venta guardada!',tapAdd:'Toca los productos para sumar',history:'Ventas del día',undo:'Quitar',noSales:'Sin ventas este día.',lang:'English',backup:'Copia de seguridad',exportB:'Exportar copia',importB:'Importar copia',lastExp:'Última copia',never:'nunca',merge:'Combinar (mantener lo mío, agregar lo que falta)',replaceAll:'Reemplazar todo con la copia',badFile:'Este archivo no es una copia válida de NovarePoS',imported:'Copia importada',replQ:'¿Reemplazar TODOS los datos de este teléfono con la copia?',restore:'Restaurar desde un archivo de copia',noAdmin:'La copia no tiene un usuario admin',allUsers:'Todos los usuarios',users:'Usuarios',userId:'ID de usuario',code:'Código',login:'Entrar',logout:'Salir',createFirst:'Crea el primer usuario (admin)',confirm:'Repite el código',create:'Crear usuario',bad:'ID o código incorrecto',locked:'Muchos intentos. Espera',codesDiff:'Los códigos no coinciden',codeShort:'El código necesita 4+ caracteres',idShort:'El ID necesita 3+ caracteres',exists:'Ese ID ya existe',admin:'Admin',newUser:'+ Nuevo usuario',resetCode:'Cambiar código',newCode:'Código nuevo',myAccount:'Mi cuenta',delUserQ:'¿Borrar este usuario y TODOS sus productos y ventas?',ok:'Listo',asAdmin:'Hacer admin',lastAdmin:'No se puede quitar el último admin',best:'Más vendido',
     delSale:'¿Quitar esta venta?',cart:'Venta'}
 };
 const CUR='₡';
@@ -22,8 +22,15 @@ let user=null, items=[], sales=[];
 const K=k=>'pos.u.'+user.id+'.'+k;
 function enter(u){
   user=u;sessionStorage.setItem('pos.session',u.id);
-  items=load(K('items'),DEFAULT_ITEMS.map(x=>({...x})));sales=load('pos.sales',[]);
+  items=load('pos.items',DEFAULT_ITEMS.map(x=>({...x})));sales=load('pos.sales',[]);
   cart={};received='';tab='sell';
+}
+function migrateItems(){ // one time: merge per-user product lists into one shared list
+  if(!users.length||localStorage.getItem('pos.itemsShared'))return;
+  const all=load('pos.items',null)||DEFAULT_ITEMS.map(x=>({...x}));let n=0;
+  const has=name=>all.some(i=>i.name.trim().toLowerCase()===name.trim().toLowerCase());
+  users.forEach(u=>{const k='pos.u.'+u.id+'.items';load(k,[]).forEach(i=>{if(!has(i.name))all.push({...i,id:Date.now()+(n++)});});localStorage.removeItem(k)});
+  save('pos.items',all);localStorage.setItem('pos.itemsShared','1');
 }
 function migrateSales(){ // one time: merge per-user sales into one shared list
   if(!users.length||localStorage.getItem('pos.salesShared'))return;
@@ -32,7 +39,7 @@ function migrateSales(){ // one time: merge per-user sales into one shared list
   users.forEach(u=>{const k='pos.u.'+u.id+'.sales';load(k,[]).forEach(x=>{if(!seen.has(x.id)){x.by=x.by||u.id;all.push(x);seen.add(x.id)}});localStorage.removeItem(k)});
   all.sort((a,b)=>a.ts-b.ts);save('pos.sales',all);localStorage.setItem('pos.salesShared','1');
 }
-migrateSales();
+migrateItems();migrateSales();
 function leave(){user=null;items=[];sales=[];sessionStorage.removeItem('pos.session');cart={};received=''}
 async function hashCode(code,salt){
   const k=await crypto.subtle.importKey('raw',new TextEncoder().encode(code),'PBKDF2',false,['deriveBits']);
@@ -117,7 +124,8 @@ function rAuth(){
   <label>${t('code')}</label><input id="ac" type="password" autocomplete="${first?'new-password':'current-password'}">
   ${first?`<label>${t('confirm')}</label><input id="ac2" type="password" autocomplete="new-password">`:''}
   <div style="color:var(--red);min-height:22px;margin:6px 0" id="amsg">${msg}</div>
-  <button class="big" data-a="${first?'firstuser':'login'}">${first?t('create'):t('login')}</button></div>`;
+  <button class="big" data-a="${first?'firstuser':'login'}">${first?t('create'):t('login')}</button>
+  ${first?`<button class="big gray" data-a="importpick">${t('restore')}</button>`:''}</div>`;
   $('#main').onkeydown=e=>{if(e.key==='Enter'){const b=$('#main .big');b&&b.click()}};
   msg='';
 }
@@ -125,6 +133,9 @@ function rUsers(){
   const admin=user.admin;
   $('#main').innerHTML=`<h3 style="margin-top:0">${t('myAccount')}: ${esc(user.id)} ${admin?'<small>('+t('admin')+')</small>':''}</h3>
   <button class="big gray" data-a="chcode" data-id="${esc(user.id)}" style="margin-top:0">${t('resetCode')}</button>
+  ${admin?`<h3>${t('backup')}</h3><div class="row"><button class="chip" data-a="export">⬇️ ${t('exportB')}</button><button class="chip" data-a="importpick">⬆️ ${t('importB')}</button></div>
+  <small>${t('lastExp')}: ${load('pos.lastExport',0)?new Date(load('pos.lastExport',0)).toLocaleString():t('never')}</small>
+  `:''}
   ${admin?`<h3>${t('users')}</h3><button class="big" data-a="newuser" style="margin-top:0">${t('newUser')}</button><div style="height:8px"></div>`+
   users.map(u=>`<div class="item"><span class="n">👤 ${esc(u.id)} ${u.admin?'<small>('+t('admin')+')</small>':''}</span>
     <button data-a="chcode" data-id="${esc(u.id)}">${t('resetCode')}</button>${u.id!==user.id?`<button style="background:#fde8e8;color:var(--red)" data-a="deluser" data-id="${esc(u.id)}">${t('del')}</button>`:''}</div>`).join(''):''}`;
@@ -137,7 +148,38 @@ function codeForm(title,withId,withAdmin){
   <div id="mmsg" style="color:var(--red);min-height:22px"></div>
   <button class="big" data-a="${withId?'usave':'csave'}" data-id="${esc(title)}">${t('save')}</button><button class="big gray" data-a="mclose">${t('cancel')}</button>`);
 }
-let codeTarget=null;
+let codeTarget=null, pendingBackup=null;
+function exportBackup(){
+  const data={app:'NovarePoS',version:1,exportedAt:new Date().toISOString(),users,items:load('pos.items',[]),sales:load('pos.sales',[])};
+  const blob=new Blob([JSON.stringify(data,null,1)],{type:'application/json'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='novarepos-backup-'+dayKey(new Date())+'.json';
+  document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+  save('pos.lastExport',Date.now());if(tab==='users')rUsers();
+}
+function cleanBackup(d){
+  if(!d||d.app!=='NovarePoS'||!Array.isArray(d.users)||!Array.isArray(d.items)||!Array.isArray(d.sales))return null;
+  const str=v=>typeof v==='string',num=v=>typeof v==='number'&&isFinite(v);
+  const us=d.users.filter(u=>u&&str(u.id)&&str(u.salt)&&str(u.hash)).map(u=>({id:normId(u.id),salt:u.salt,hash:u.hash,admin:!!u.admin})).filter(u=>u.id.length>=3);
+  const it=d.items.filter(i=>i&&str(i.name)&&num(i.price)&&i.price>=0).map((i,n)=>({id:num(i.id)?i.id:Date.now()+n,name:i.name.slice(0,60),price:Math.round(i.price),emoji:str(i.emoji)?i.emoji.slice(0,8):'🍬'}));
+  const sl=d.sales.filter(x=>x&&num(x.id)&&num(x.ts)&&num(x.total)&&Array.isArray(x.lines)).map(x=>({id:x.id,ts:x.ts,by:str(x.by)?x.by:'',total:x.total,received:num(x.received)?x.received:x.total,change:num(x.change)?x.change:0,
+    lines:x.lines.filter(l=>l&&str(l.name)&&num(l.price)&&num(l.qty)).map(l=>({id:l.id,name:l.name.slice(0,60),emoji:str(l.emoji)?l.emoji.slice(0,8):'',price:l.price,qty:l.qty}))}));
+  return{users:us,items:it,sales:sl};
+}
+function applyBackup(mode){
+  const b=pendingBackup;pendingBackup=null;if(!b)return;
+  if(mode==='replace'){
+    if(!b.users.some(u=>u.admin)){alert(t('noAdmin'));return}
+    users=b.users;save('pos.users',users);save('pos.items',b.items);save('pos.sales',b.sales);
+  }else{
+    const sales0=load('pos.sales',[]),ids=new Set(sales0.map(x=>x.id));b.sales.forEach(x=>{if(!ids.has(x.id))sales0.push(x)});sales0.sort((a,c)=>a.ts-c.ts);save('pos.sales',sales0);
+    const items0=load('pos.items',[]);b.items.forEach(i=>{if(!items0.some(x=>x.name.toLowerCase()===i.name.toLowerCase()))items0.push({...i,id:Date.now()+items0.length+Math.floor(Math.random()*1e6)})});save('pos.items',items0);
+    b.users.forEach(u=>{if(!users.some(x=>x.id===u.id))users.push(u)});save('pos.users',users);
+  }
+  localStorage.setItem('pos.itemsShared','1');localStorage.setItem('pos.salesShared','1');
+  const keep=user&&users.find(u=>u.id===user.id);
+  if(keep)enter(keep);else leave();
+  closeModal();render();alert(t('imported'));
+}
 function checkCode(c,c2){if(c.length<4)return t('codeShort');if(c!==c2)return t('codesDiff');return''}
 function modal(html){$('#mbody').innerHTML=html;$('#modal').classList.add('show')}
 const closeModal=()=>$('#modal').classList.remove('show');
@@ -160,7 +202,7 @@ document.addEventListener('click',async e=>{
       if(err){$('#amsg').textContent=err;return}
       const u=await makeUser(uid,c,true);users=[u];save('pos.users',users);
       // move any data saved before the user module existed to this user
-      {const old=localStorage.getItem('pos.items');if(old){localStorage.setItem('pos.u.'+uid+'.items',old);localStorage.removeItem('pos.items')}}
+      localStorage.setItem('pos.itemsShared','1');
       {const all=load('pos.sales',[]);all.forEach(x=>{x.by=x.by||uid});save('pos.sales',all);localStorage.setItem('pos.salesShared','1')}
       enter(u);render();return;
     }
@@ -171,6 +213,9 @@ document.addEventListener('click',async e=>{
     lock.n++;if(lock.n>=5){lock.until=Date.now()+30000;lock.n=0}save('pos.lock',lock);
     $('#amsg').textContent=t('bad');return;
   }
+  if(a==='export'){exportBackup();return}
+  if(a==='importpick'){$('#file').value='';$('#file').click();return}
+  if(a==='doimport'){applyBackup(b.dataset.mode);return}
   if(a==='logout'){leave();render();return}
   if(a==='newuser'){codeForm(t('newUser'),true,true);return}
   if(a==='chcode'){codeTarget=sid;codeForm(t('resetCode')+': '+sid,false,false);return}
@@ -188,7 +233,7 @@ document.addEventListener('click',async e=>{
   if(a==='deluser'){
     if(!user.admin||sid===user.id)return;
     if(confirm(t('delUserQ'))){users=users.filter(x=>x.id!==sid);save('pos.users',users);
-      localStorage.removeItem('pos.u.'+sid+'.items');rUsers()}
+      rUsers()}
     return;
   }
   if(a==='inc'){cart[id]=(cart[id]||0)+1;rSell()}
@@ -205,17 +250,30 @@ document.addEventListener('click',async e=>{
   }
   else if(a==='new')form(null);
   else if(a==='edit')form(items.find(i=>i.id===id));
-  else if(a==='del'){if(confirm(t('delQ'))){items=items.filter(i=>i.id!==id);delete cart[id];save(K('items'),items);rItems()}}
+  else if(a==='del'){if(confirm(t('delQ'))){items=items.filter(i=>i.id!==id);delete cart[id];save('pos.items',items);rItems()}}
   else if(a==='mclose')closeModal();
   else if(a==='fsave'){
     const name=$('#fn').value.trim(),price=parseInt($('#fp').value.replace(/\D/g,''),10),emoji=$('#fe').value.trim()||'🍬';
     if(!name||!(price>=0))return;
     if(id){Object.assign(items.find(i=>i.id===id),{name,price,emoji})}else items.push({id:Date.now(),name,price,emoji});
-    save(K('items'),items);closeModal();rItems();
+    save('pos.items',items);closeModal();rItems();
   }
   else if(a==='rmsale'){if(confirm(t('delSale'))){sales=load('pos.sales',[]).filter(s=>s.id!==id);save('pos.sales',sales);rReport()}}
   else if(a==='lang'){lang=lang==='en'?'es':'en';save('pos.lang',lang);render()}
 });
+$('#file').onchange=async e=>{
+  const f=e.target.files[0];if(!f)return;
+  try{
+    if(f.size>5e6)throw 0;
+    const b=cleanBackup(JSON.parse(await f.text()));if(!b)throw 0;
+    pendingBackup=b;
+    if(!users.length){applyBackup('replace');return}
+    modal(`<h3 style="margin-top:0">${t('importB')}</h3><p>👤 ${b.users.length} · 📦 ${b.items.length} · 🧾 ${b.sales.length}</p>
+      <button class="big" data-a="doimport" data-mode="merge">${t('merge')}</button>
+      <button class="big" style="background:var(--red)" data-a="doimport" data-mode="replace" onclick="if(!confirm(S[lang].replQ)){event.stopPropagation()}">${t('replaceAll')}</button>
+      <button class="big gray" data-a="mclose">${t('cancel')}</button>`);
+  }catch{alert(t('badFile'))}
+};
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
 {const sid=sessionStorage.getItem('pos.session'),u=users.find(x=>x.id===sid);if(u)enter(u)}
 render();

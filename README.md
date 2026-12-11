@@ -38,11 +38,18 @@ Live: https://rafarodra.github.io/NovarePoS/
 - Sales are shared. All users on the phone see the same sales in Reports.
 - Each sale records who made it. Reports show the seller and can filter by user.
 - A sale can be removed by the admin or by the user who made it.
-- Each user has their own product list.
+- The product list is shared. Any user can add, edit or delete products.
 - Codes are stored as salted hashes (PBKDF2), never as plain text.
 - After 5 wrong tries, sign-in waits 30 seconds.
 - The app asks for sign-in again when it is closed and reopened. "Sign out" is in the top bar.
 - This is a lock for casual use. It runs on the phone, so it does not stop someone who has the phone and technical skill. If the admin forgets the code, the only fix is clearing the site data, which erases everything.
+
+### Backup
+- The admin can export a backup file (`novarepos-backup-YYYY-MM-DD.json`) from the Users tab. It holds users (with scrambled codes), products and sales.
+- The admin can import a backup in two ways: Merge (keep current data, add what is missing) or Replace everything.
+- On a new phone with no users, the first screen has "Restore from a backup file".
+- The Users tab shows the date of the last export.
+- Keep the file private. It contains the scrambled codes.
 
 ### General
 - English and Spanish. Use the ES / EN button in the top bar.
@@ -56,7 +63,7 @@ Live: https://rafarodra.github.io/NovarePoS/
 3. Open it once with internet. After that it works offline.
 
 ## Limits
-- Data lives on one phone. Clearing Chrome's site data or losing the phone erases the history. There is no backup or export yet.
+- Data lives on one phone. Clearing Chrome's site data or losing the phone erases the history. Export a backup regularly.
 - Sales are not linked between devices.
 - Users are local to each phone. They are not shared between devices.
 - No stock counts, discounts or receipts.
