@@ -19,7 +19,7 @@ Live: https://rafarodra.github.io/NovarePoS/
   - SINPE sales are for the exact total, with no money-received step and no change.
   - Each sale saves its payment type. Reports show it on every sale. Sales saved before this feature count as cash.
 - For cash, the app shows the change to give back, or how much money is still missing.
-- "Complete sale" is enabled only when the money received covers the total. It saves the sale and shows the change.
+- "Complete sale" needs a payment type. For cash, the money received must be above 0 and cover the total (paying the exact total is allowed). SINPE needs no amount. A completed sale is saved and shows the change.
 - "Clear All" empties the current sale (items and amount). It never deletes products.
 
 ### Starting balance
@@ -28,7 +28,7 @@ Live: https://rafarodra.github.io/NovarePoS/
 - Reports show, for the chosen day: starting balance, plus cash sales, equals cash in till. SINPE sales are listed apart because that money goes to the bank, not the till.
 - The cash in till counts the cash sales of all users, even when the user filter is on.
 - Any user can set or change the balance of any day.
-- End-of-day cash count: in Reports, tap "Count cash" and enter the cash counted in the till (quick buttons add up). The app shows "Matches", "Over" or "Short" against the expected cash in till. Counts are saved per day with the user's name and are included in backups. Backups include the balances.
+- End-of-day cash count: in Reports, tap "Count cash" and enter the cash counted in the till (quick buttons add up). The app shows "Matches", "Over" or "Short" against the expected cash in till. Counts are saved per day with the user's name and are included in backups. Backups also include the starting balances.
 
 ### Products (inventory)
 - Add a product with an emoji, name and price.
@@ -99,4 +99,4 @@ Open http://127.0.0.1:8080.
 
 ## Deploy
 The site is served by GitHub Pages from the `main` branch. Push to `main` and it updates in about a minute.
-To force phones to refresh cached files, change the cache name (`novarepos-v2`) in `sw.js`.
+The app checks for a new version each time it opens and reloads itself when one is found. When you release a change, raise the version in `sw.js` (cache name) and in `app.js` (`VERSION`). The version shows at the bottom of the Users tab.
