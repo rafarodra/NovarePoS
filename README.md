@@ -62,6 +62,8 @@ Live: https://rafarodra.github.io/NovarePoS/
 - Keep the file private. It contains the scrambled codes.
 
 ### General
+- Look: warm "cozy cocoa" design with a different pastel color per product, large touch targets, tap animation, a short vibration on add, and a success screen after each sale.
+- Dark mode follows the phone setting. Animations stop if the phone asks for reduced motion.
 - English and Spanish. Use the ES / EN button in the top bar.
 - Currency is Costa Rican colones (₡).
 - Works offline after the first load.

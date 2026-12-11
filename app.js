@@ -72,7 +72,7 @@ function render(){
   $('nav').style.display=user?'flex':'none';
   $('#who').textContent=user?'👤 '+user.id:'';$('#out').style.display=user?'':'none';$('#out').textContent=t('logout');
   if(!user){$('#lang').textContent=lang==='en'?'ES 🇨🇷':'EN 🇺🇸';return rAuth()}
-  document.querySelectorAll('nav button').forEach(b=>{b.classList.toggle('on',b.dataset.t===tab);b.textContent=({sell:'🛒 ',items:'📦 ',report:'📊 ',users:'👤 '})[b.dataset.t]+t(b.dataset.t)});
+  document.querySelectorAll('nav button').forEach(b=>{b.classList.toggle('on',b.dataset.t===tab);b.innerHTML='<span class="ic">'+({sell:'🛒',items:'📦',report:'📊',users:'👤'})[b.dataset.t]+'</span>'+t(b.dataset.t)});
   $('#lang').textContent=lang==='en'?'ES 🇨🇷':'EN 🇺🇸';$('#day').textContent=new Date().toLocaleDateString(lang==='es'?'es-CR':'en-US',{weekday:'short',day:'numeric',month:'short'});
   ({sell:rSell,items:rItems,report:rReport,users:rUsers})[tab]();
 }
@@ -85,14 +85,14 @@ function rSell(){
     <button data-a="dec" data-id="${i.id}">−</button><b>${cart[i.id]}</b><button data-a="inc" data-id="${i.id}">+</button>
     <span style="width:80px;text-align:right">${money(cart[i.id]*i.price)}</span></div>`).join('');
   const today=dayKey(new Date()),sb=startOf(today);
-  const banner=`<button class="chip" data-a="sbopen" data-day="${today}" style="width:100%;margin-bottom:8px;${sb===undefined?'background:#fff3cd;border-color:#e0a800':''}">${sb===undefined?'💰 '+t('setStart'):'💰 '+t('startBal')+': '+money(sb)+' ✎'}</button>`;
-  m.innerHTML=banner+`<div class="grid">${items.map(i=>`<button class="prod" data-a="inc" data-id="${i.id}">
+  const banner=`<button class="chip ${sb===undefined?'warn':''}" data-a="sbopen" data-day="${today}" style="width:100%;margin:0 0 12px">${sb===undefined?'💰 '+t('setStart'):'💰 '+t('startBal')+': '+money(sb)+' ✎'}</button>`;
+  m.innerHTML=banner+`<div class="grid">${items.map(i=>`<button class="prod c${Math.abs(i.id)%8}" data-a="inc" data-id="${i.id}">
     ${cart[i.id]?`<span class="badge">${cart[i.id]}</span>`:''}<span class="e">${esc(i.emoji)}</span>${esc(i.name)}<div class="p">${money(i.price)}</div></button>`).join('')}</div>
   <div class="cart">${lines||`<div class="empty" style="padding:8px">${t('tapAdd')}</div>`}
     <div class="total"><span>${t('total')}</span><span>${money(total)}</span></div>
     <div class="row"><button class="chip" data-a="pay" data-v="cash" style="${payType==='cash'?'background:var(--brown);color:#fff':''}">💵 ${t('payCash')}</button><button class="chip" data-a="pay" data-v="sinpe" style="${payType==='sinpe'?'background:var(--brown);color:#fff':''}">📲 ${t('paySinpe')}</button></div>
     ${!payType?`<div class="change bad" style="font-size:16px">${t('pickPay')}</div>
-    <button class="big" disabled>${t('charge')}</button><button class="big gray" data-a="clear">${t('clear')}</button></div>`:payType==='sinpe'?`<div class="change" style="font-size:16px;background:#e8f0fe;color:#1a56c4">${t('sinpeNote')}</div>
+    <button class="big" disabled>${t('charge')}</button><button class="big gray" data-a="clear">${t('clear')}</button></div>`:payType==='sinpe'?`<div class="change info">${t('sinpeNote')}</div>
     <button class="big" data-a="charge" ${total>0?'':'disabled'}>${t('charge')}</button><button class="big gray" data-a="clear">${t('clear')}</button></div>`:`
     <label>${t('received')}</label>
     <div style="display:flex;gap:6px"><input id="rec" inputmode="numeric" pattern="[0-9]*" value="${received}" placeholder="${CUR}0"><button class="chip" style="flex:0 0 64px;border-color:var(--red);color:var(--red);font-size:20px" data-a="clramt" aria-label="${t('clearAmt')}">✕</button></div>
@@ -110,7 +110,7 @@ function updateChange(){ // re-render but keep focus
 function rItems(){
   $('#main').innerHTML=`<button class="big" data-a="new">${t('add')}</button><div style="height:8px"></div>`+
   items.map(i=>`<div class="item"><span style="font-size:28px">${esc(i.emoji)}</span><span class="n">${esc(i.name)}<br><small>${money(i.price)}</small></span>
-    <button data-a="edit" data-id="${i.id}">${t('edit')}</button><button style="background:#fde8e8;color:var(--red)" data-a="del" data-id="${i.id}">${t('del')}</button></div>`).join('');
+    <button data-a="edit" data-id="${i.id}">${t('edit')}</button><button class="danger" data-a="del" data-id="${i.id}">${t('del')}</button></div>`).join('');
 }
 
 function rReport(){
@@ -119,13 +119,13 @@ function rReport(){
   const by={};let units=0,tot=0;
   ds.forEach(s=>{tot+=s.total;s.lines.forEach(l=>{const b=by[l.name]??={name:l.name,emoji:l.emoji||'',q:0,m:0};b.q+=l.qty;b.m+=l.qty*l.price;units+=l.qty})});
   const rows=Object.values(by).sort((a,b)=>b.m-a.m), max=rows[0]?.m||1;
-  $('#main').innerHTML=`<label>${t('today')}</label><div style="display:flex;gap:6px"><input type="date" id="rd" value="${repDay}"><select id="ru" style="font-size:18px;border:2px solid #eadbc9;border-radius:10px;padding:6px"><option value="">${t('allUsers')}</option>${users.map(u=>`<option value="${esc(u.id)}" ${u.id===repUser?'selected':''}>${esc(u.id)}</option>`).join('')}</select></div>
+  $('#main').innerHTML=`<label>${t('today')}</label><div style="display:flex;gap:6px"><input type="date" id="rd" value="${repDay}" style="flex:1;min-width:0"><select id="ru" style="font-size:18px;width:40%;flex:0 0 40%;min-width:0"><option value="">${t('allUsers')}</option>${users.map(u=>`<option value="${esc(u.id)}" ${u.id===repUser?'selected':''}>${esc(u.id)}</option>`).join('')}</select></div>
   <div class="kpi" style="margin-top:8px"><div>${t('sales')}<b>${ds.length}</b></div><div>${t('units')}<b>${units}</b></div><div>${t('money')}<b>${money(tot)}</b></div></div>
   ${(()=>{const all=sales.filter(s=>dayKey(new Date(s.ts))===repDay),sum=all.filter(s=>s.pay!=='sinpe').reduce((a,s)=>a+s.total,0),sinpe=all.filter(s=>s.pay==='sinpe').reduce((a,s)=>a+s.total,0),sb=startOf(repDay);
     return`<div class="cart" style="margin-top:8px"><div class="line"><span class="n">${t('startBal')}</span><b>${sb===undefined?'—':money(sb)}</b><button data-a="sbopen" data-day="${repDay}" style="width:auto;border-radius:8px;padding:0 10px">✎</button></div>
     <div class="line"><span class="n">+ 💵 ${t('cashSales')} <small>(${t('dayShown')})</small></span><b>${money(sum)}</b></div>
-    <div class="line" style="border-top:2px solid #eadbc9;font-size:18px"><span class="n"><b>${t('inTill')}</b></span><b>${money((sb||0)+sum)}</b></div>
-    <div class="line" style="color:#1a56c4"><span class="n">📲 ${t('sinpeSales')}</span><b>${money(sinpe)}</b></div></div>`})()}
+    <div class="line" style="border-top:2px solid var(--line);font-size:18px"><span class="n"><b>${t('inTill')}</b></span><b>${money((sb||0)+sum)}</b></div>
+    <div class="line" style="color:#4d86e8"><span class="n">📲 ${t('sinpeSales')}</span><b>${money(sinpe)}</b></div></div>`})()}
   <h3>${t('byProd')}</h3>${rows.length?rows.map((r,i)=>`<div style="margin-bottom:8px"><div style="display:flex;justify-content:space-between"><span>${i==0?'🏆 ':''}${esc(r.emoji)} ${esc(r.name)} × ${r.q}</span><b>${money(r.m)}</b></div>
     <div class="bar" style="width:${Math.max(4,r.m/max*100)}%"></div></div>`).join(''):`<div class="empty">${t('noSales')}</div>`}
   <h3>${t('history')}</h3>${ds.slice().reverse().map(s=>`<div class="item"><span class="n">${new Date(s.ts).toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'})} — ${s.lines.map(l=>l.qty+'× '+esc(l.name)).join(', ')}<br><small>👤 ${esc(s.by||'?')} · ${s.pay==='sinpe'?'📲 SINPE':'💵 '+t('payCash')}</small></span>
@@ -158,7 +158,7 @@ function rUsers(){
   `:''}
   ${admin?`<h3>${t('users')}</h3><button class="big" data-a="newuser" style="margin-top:0">${t('newUser')}</button><div style="height:8px"></div>`+
   users.map(u=>`<div class="item"><span class="n">👤 ${esc(u.id)} ${u.admin?'<small>('+t('admin')+')</small>':''}</span>
-    <button data-a="chcode" data-id="${esc(u.id)}">${t('resetCode')}</button>${u.id!==user.id?`<button style="background:#fde8e8;color:var(--red)" data-a="deluser" data-id="${esc(u.id)}">${t('del')}</button>`:''}</div>`).join(''):''}`;
+    <button data-a="chcode" data-id="${esc(u.id)}">${t('resetCode')}</button>${u.id!==user.id?`<button class="danger" data-a="deluser" data-id="${esc(u.id)}">${t('del')}</button>`:''}</div>`).join(''):''}`;
 }
 function codeForm(title,withId,withAdmin){
   modal(`<h3 style="margin-top:0">${title}</h3>
@@ -263,7 +263,7 @@ document.addEventListener('click',async e=>{
       rUsers()}
     return;
   }
-  if(a==='inc'){cart[id]=(cart[id]||0)+1;rSell()}
+  if(a==='inc'){cart[id]=(cart[id]||0)+1;if(navigator.vibrate)navigator.vibrate(12);rSell()}
   else if(a==='dec'){cart[id]=(cart[id]||0)-1;if(cart[id]<=0)delete cart[id];rSell()}
   else if(a==='cash'){received=String(b.dataset.add?(parseInt(received||'0',10)+ +b.dataset.v):b.dataset.v);rSell()}
   else if(a==='clramt'){received='';rSell()}
@@ -274,7 +274,8 @@ document.addEventListener('click',async e=>{
     const total=cartTotal(),sinpe=payType==='sinpe',rec=sinpe?total:parseInt(received||'0',10);
     const lines=items.filter(i=>cart[i.id]).map(i=>({id:i.id,name:i.name,emoji:i.emoji,price:i.price,qty:cart[i.id]}));
     sales=load('pos.sales',[]);sales.push({id:Date.now(),ts:Date.now(),by:user.id,pay:payType,lines,total,received:rec,change:rec-total});save('pos.sales',sales);
-    modal(`<div class="ok">✅ ${t('sold')}<br><br>${sinpe?'📲 '+t('paySinpe'):t('change')+': '+money(rec-total)}</div>`);
+    if(navigator.vibrate)navigator.vibrate([30,40,30]);
+    modal(`<div class="ok"><span class="check">✅</span>${t('sold')}<br><br>${sinpe?'📲 '+t('paySinpe'):t('change')+': '+money(rec-total)}</div>`);
     cart={};received='';payType='';setTimeout(()=>{closeModal();render()},2200);
   }
   else if(a==='new')form(null);
