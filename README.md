@@ -19,6 +19,12 @@ Live: https://rafarodra.github.io/NovarePoS/
 - "Complete sale" is enabled only when the money received covers the total. It saves the sale and shows the change.
 - "Clear All" empties the current sale (items and amount). It never deletes products.
 
+### Starting balance
+- Set the money in the till at the start of each day. The Sell screen has a 💰 button at the top for today. It is yellow until the balance is set.
+- Reports show, for the chosen day: starting balance, plus sales, equals cash in till.
+- The cash in till counts the sales of all users, even when the user filter is on.
+- Any user can set or change the balance of any day. Backups include the balances.
+
 ### Products (inventory)
 - Add a product with an emoji, name and price.
 - Edit or delete a product.
