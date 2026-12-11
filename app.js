@@ -99,7 +99,7 @@ function rSell(){
     <div class="row">${[500,1000,2000,5000,10000,20000].map(v=>`<button class="chip" data-a="cash" data-add="1" data-v="${v}">${v>=1000?v/1000+'k':v}</button>`).join('')}
       <button class="chip" data-a="cash" data-v="${total}">${t('exact')}</button></div>
     ${total>0&&received!==''?`<div class="change ${diff<0?'bad':''}">${diff<0?t('short')+': '+money(-diff):t('change')+': '+money(diff)}</div>`:''}
-    <button class="big" data-a="charge" ${total>0&&(received===''||diff>=0)?'':'disabled'}>${t('charge')}</button>
+    <button class="big" data-a="charge" ${total>0&&received!==''&&rec>0&&diff>=0?'':'disabled'}>${t('charge')}</button>
     <button class="big gray" data-a="clear">${t('clear')}</button></div>`}`;
   const inp=$('#rec');if(inp)inp.oninput=()=>{received=inp.value.replace(/\D/g,'');updateChange()};
 }
@@ -271,6 +271,7 @@ document.addEventListener('click',async e=>{
   else if(a==='pay'){payType=b.dataset.v;rSell()}
   else if(a==='charge'){
     if(!payType||cartTotal()<=0)return;
+    if(payType==='cash'){const r0=parseInt(received||'0',10);if(!(r0>0)||r0<cartTotal())return}
     const total=cartTotal(),sinpe=payType==='sinpe',rec=sinpe?total:parseInt(received||'0',10);
     const lines=items.filter(i=>cart[i.id]).map(i=>({id:i.id,name:i.name,emoji:i.emoji,price:i.price,qty:cart[i.id]}));
     sales=load('pos.sales',[]);sales.push({id:Date.now(),ts:Date.now(),by:user.id,pay:payType,lines,total,received:rec,change:rec-total});save('pos.sales',sales);
