@@ -3,12 +3,12 @@ const S = {
   en:{sell:'Sell',items:'Products',report:'Reports',total:'Total',received:'Money received',change:'Change',charge:'Complete sale',clear:'Clear All',clearAmt:'Clear amount',exact:'Exact',
     short:'Missing',noItems:'No products yet. Go to Products and add some.',add:'+ Add product',name:'Name',price:'Price',emoji:'Emoji',save:'Save',cancel:'Cancel',
     edit:'Edit',del:'Delete',delQ:'Delete this product? Old sales stay in reports.',today:'Day',sales:'Sales',units:'Units',money:'Money',byProd:'By product',
-    sold:'Sale saved!',tapAdd:'Tap products to add them',history:'Sales of the day',undo:'Remove',noSales:'No sales this day.',lang:'Español',pickPay:'Pick Cash or SINPE to continue',payCash:'Cash',paySinpe:'SINPE',payType:'Payment',sinpeNote:'SINPE transfer for the exact total. No change.',exactAmt:'Exact amount',cashSales:'Cash sales',sinpeSales:'SINPE sales (in bank)',byPay:'By payment',startBal:'Starting balance',setStart:'Set starting balance for today',inTill:'Cash in till',startHint:'Money in the till before the first sale',dayShown:'Sales of all users',backup:'Backup',exportB:'Export backup',importB:'Import backup',lastExp:'Last export',never:'never',merge:'Merge (keep what I have, add what is missing)',replaceAll:'Replace everything with the backup',badFile:'This file is not a valid NovarePoS backup',imported:'Backup imported',replQ:'Replace ALL data on this phone with the backup?',restore:'Restore from a backup file',noAdmin:'Backup has no admin user',allUsers:'All users',users:'Users',userId:'User ID',code:'Code',login:'Sign in',logout:'Sign out',createFirst:'Create the first user (admin)',confirm:'Repeat code',create:'Create user',bad:'Wrong ID or code',locked:'Too many tries. Wait',codesDiff:'Codes do not match',codeShort:'Code needs 4+ characters',idShort:'ID needs 3+ characters',exists:'That ID already exists',admin:'Admin',newUser:'+ New user',resetCode:'Change code',newCode:'New code',myAccount:'My account',delUserQ:'Delete this user and ALL their products and sales?',ok:'Done',asAdmin:'Make admin',lastAdmin:'Cannot remove the last admin',best:'Best seller',
+    sold:'Sale saved!',tapAdd:'Tap products to add them',history:'Sales of the day',undo:'Remove',noSales:'No sales this day.',lang:'Español',countCash:'Count cash',counted:'Counted',expected:'Expected',over:'Over',shortBy:'Short',matches:'Matches ✅',countHint:'Cash you counted in the till now',bkBanner:'new sale(s) not backed up',bkLast:'Last backup',later:'Later',exportNow:'Export now',pickPay:'Pick Cash or SINPE to continue',payCash:'Cash',paySinpe:'SINPE',payType:'Payment',sinpeNote:'SINPE transfer for the exact total. No change.',exactAmt:'Exact amount',cashSales:'Cash sales',sinpeSales:'SINPE sales (in bank)',byPay:'By payment',startBal:'Starting balance',setStart:'Set starting balance for today',inTill:'Cash in till',startHint:'Money in the till before the first sale',dayShown:'Sales of all users',backup:'Backup',exportB:'Export backup',importB:'Import backup',lastExp:'Last export',never:'never',merge:'Merge (keep what I have, add what is missing)',replaceAll:'Replace everything with the backup',badFile:'This file is not a valid NovarePoS backup',imported:'Backup imported',replQ:'Replace ALL data on this phone with the backup?',restore:'Restore from a backup file',noAdmin:'Backup has no admin user',allUsers:'All users',users:'Users',userId:'User ID',code:'Code',login:'Sign in',logout:'Sign out',createFirst:'Create the first user (admin)',confirm:'Repeat code',create:'Create user',bad:'Wrong ID or code',locked:'Too many tries. Wait',codesDiff:'Codes do not match',codeShort:'Code needs 4+ characters',idShort:'ID needs 3+ characters',exists:'That ID already exists',admin:'Admin',newUser:'+ New user',resetCode:'Change code',newCode:'New code',myAccount:'My account',delUserQ:'Delete this user and ALL their products and sales?',ok:'Done',asAdmin:'Make admin',lastAdmin:'Cannot remove the last admin',best:'Best seller',
     delSale:'Remove this sale?',cart:'Sale'},
   es:{sell:'Vender',items:'Productos',report:'Reportes',total:'Total',received:'Dinero recibido',change:'Vuelto',charge:'Cobrar',clear:'Limpiar todo',clearAmt:'Borrar monto',exact:'Exacto',
     short:'Falta',noItems:'Aún no hay productos. Ve a Productos y agrega.',add:'+ Agregar producto',name:'Nombre',price:'Precio',emoji:'Emoji',save:'Guardar',cancel:'Cancelar',
     edit:'Editar',del:'Borrar',delQ:'¿Borrar este producto? Las ventas viejas se quedan en reportes.',today:'Día',sales:'Ventas',units:'Unidades',money:'Dinero',byProd:'Por producto',
-    sold:'¡Venta guardada!',tapAdd:'Toca los productos para sumar',history:'Ventas del día',undo:'Quitar',noSales:'Sin ventas este día.',lang:'English',pickPay:'Elige Efectivo o SINPE para continuar',payCash:'Efectivo',paySinpe:'SINPE',payType:'Pago',sinpeNote:'Transferencia SINPE por el total exacto. Sin vuelto.',exactAmt:'Monto exacto',cashSales:'Ventas en efectivo',sinpeSales:'Ventas SINPE (en banco)',byPay:'Por tipo de pago',startBal:'Saldo inicial',setStart:'Pon el saldo inicial de hoy',inTill:'Efectivo en caja',startHint:'Dinero en la caja antes de la primera venta',dayShown:'Ventas de todos los usuarios',backup:'Copia de seguridad',exportB:'Exportar copia',importB:'Importar copia',lastExp:'Última copia',never:'nunca',merge:'Combinar (mantener lo mío, agregar lo que falta)',replaceAll:'Reemplazar todo con la copia',badFile:'Este archivo no es una copia válida de NovarePoS',imported:'Copia importada',replQ:'¿Reemplazar TODOS los datos de este teléfono con la copia?',restore:'Restaurar desde un archivo de copia',noAdmin:'La copia no tiene un usuario admin',allUsers:'Todos los usuarios',users:'Usuarios',userId:'ID de usuario',code:'Código',login:'Entrar',logout:'Salir',createFirst:'Crea el primer usuario (admin)',confirm:'Repite el código',create:'Crear usuario',bad:'ID o código incorrecto',locked:'Muchos intentos. Espera',codesDiff:'Los códigos no coinciden',codeShort:'El código necesita 4+ caracteres',idShort:'El ID necesita 3+ caracteres',exists:'Ese ID ya existe',admin:'Admin',newUser:'+ Nuevo usuario',resetCode:'Cambiar código',newCode:'Código nuevo',myAccount:'Mi cuenta',delUserQ:'¿Borrar este usuario y TODOS sus productos y ventas?',ok:'Listo',asAdmin:'Hacer admin',lastAdmin:'No se puede quitar el último admin',best:'Más vendido',
+    sold:'¡Venta guardada!',tapAdd:'Toca los productos para sumar',history:'Ventas del día',undo:'Quitar',noSales:'Sin ventas este día.',lang:'English',countCash:'Contar efectivo',counted:'Contado',expected:'Esperado',over:'Sobra',shortBy:'Falta',matches:'Cuadra ✅',countHint:'Efectivo que contaste ahora en la caja',bkBanner:'venta(s) nueva(s) sin respaldo',bkLast:'Última copia',later:'Luego',exportNow:'Exportar ahora',pickPay:'Elige Efectivo o SINPE para continuar',payCash:'Efectivo',paySinpe:'SINPE',payType:'Pago',sinpeNote:'Transferencia SINPE por el total exacto. Sin vuelto.',exactAmt:'Monto exacto',cashSales:'Ventas en efectivo',sinpeSales:'Ventas SINPE (en banco)',byPay:'Por tipo de pago',startBal:'Saldo inicial',setStart:'Pon el saldo inicial de hoy',inTill:'Efectivo en caja',startHint:'Dinero en la caja antes de la primera venta',dayShown:'Ventas de todos los usuarios',backup:'Copia de seguridad',exportB:'Exportar copia',importB:'Importar copia',lastExp:'Última copia',never:'nunca',merge:'Combinar (mantener lo mío, agregar lo que falta)',replaceAll:'Reemplazar todo con la copia',badFile:'Este archivo no es una copia válida de NovarePoS',imported:'Copia importada',replQ:'¿Reemplazar TODOS los datos de este teléfono con la copia?',restore:'Restaurar desde un archivo de copia',noAdmin:'La copia no tiene un usuario admin',allUsers:'Todos los usuarios',users:'Usuarios',userId:'ID de usuario',code:'Código',login:'Entrar',logout:'Salir',createFirst:'Crea el primer usuario (admin)',confirm:'Repite el código',create:'Crear usuario',bad:'ID o código incorrecto',locked:'Muchos intentos. Espera',codesDiff:'Los códigos no coinciden',codeShort:'El código necesita 4+ caracteres',idShort:'El ID necesita 3+ caracteres',exists:'Ese ID ya existe',admin:'Admin',newUser:'+ Nuevo usuario',resetCode:'Cambiar código',newCode:'Código nuevo',myAccount:'Mi cuenta',delUserQ:'¿Borrar este usuario y TODOS sus productos y ventas?',ok:'Listo',asAdmin:'Hacer admin',lastAdmin:'No se puede quitar el último admin',best:'Más vendido',
     delSale:'¿Quitar esta venta?',cart:'Venta'}
 };
 const CUR='₡';
@@ -66,9 +66,29 @@ function startForm(day){
     <button class="chip" data-a="sbexact">${t('exactAmt')}</button><button class="chip" data-a="sbclear" style="border-color:var(--red);color:var(--red)">✕</button></div>
   <button class="big" data-a="sbsave" data-day="${day}">${t('save')}</button><button class="big gray" data-a="mclose">${t('cancel')}</button>`);
 }
+const counts=()=>load('pos.counts',{});
+function countForm(day){
+  const cur=counts()[day];
+  modal(`<h3 style="margin-top:0">${t('countCash')} — ${day}</h3><small>${t('countHint')}</small>
+  <input id="cc" inputmode="numeric" placeholder="${CUR}0" value="${cur?cur.amount:''}" style="margin-top:8px">
+  <div class="row">${[500,1000,2000,5000,10000,20000].map(v=>`<button class="chip" data-a="ccadd" data-v="${v}">${v>=1000?v/1000+'k':v}</button>`).join('')}
+    <button class="chip" data-a="ccclear" style="border-color:var(--red);color:var(--red)">✕</button></div>
+  <button class="big" data-a="ccsave" data-day="${day}">${t('save')}</button><button class="big gray" data-a="mclose">${t('cancel')}</button>`);
+}
 const cartTotal=()=>items.reduce((a,i)=>a+(cart[i.id]||0)*i.price,0);
 
+function renderBackupBanner(){
+  const el=$('#bk');if(!el)return;
+  const last=load('pos.lastExport',0),snooze=+sessionStorage.getItem('pos.bkSnooze')||0;
+  const pend=user&&user.admin?load('pos.sales',[]).filter(x=>x.ts>last).length:0;
+  const old=!last||Date.now()-last>864e5;
+  if(!pend||!old||Date.now()<snooze){el.style.display='none';el.innerHTML='';return}
+  el.style.display='flex';
+  el.innerHTML=`<span style="flex:1">💾 <b>${pend}</b> ${t('bkBanner')}<br><small>${t('bkLast')}: ${last?new Date(last).toLocaleDateString():t('never')}</small></span>
+   <button data-a="export" style="background:#2e9e5b;color:#fff">${t('exportNow')}</button><button data-a="bklater">${t('later')}</button>`;
+}
 function render(){
+  renderBackupBanner();
   $('nav').style.display=user?'flex':'none';
   $('#who').textContent=user?'👤 '+user.id:'';$('#out').style.display=user?'':'none';$('#out').textContent=t('logout');
   if(!user){$('#lang').textContent=lang==='en'?'ES 🇨🇷':'EN 🇺🇸';return rAuth()}
@@ -125,6 +145,10 @@ function rReport(){
     return`<div class="cart" style="margin-top:8px"><div class="line"><span class="n">${t('startBal')}</span><b>${sb===undefined?'—':money(sb)}</b><button data-a="sbopen" data-day="${repDay}" style="width:auto;border-radius:8px;padding:0 10px">✎</button></div>
     <div class="line"><span class="n">+ 💵 ${t('cashSales')} <small>(${t('dayShown')})</small></span><b>${money(sum)}</b></div>
     <div class="line" style="border-top:2px solid var(--line);font-size:18px"><span class="n"><b>${t('inTill')}</b></span><b>${money((sb||0)+sum)}</b></div>
+${(()=>{const c=counts()[repDay];if(!c)return`<button class="chip" data-a="ccopen" data-day="${repDay}" style="width:100%;margin:6px 0">🧮 ${t('countCash')}</button>`;
+      const exp=(sb||0)+sum,df=c.amount-exp;
+      return`<div class="line"><span class="n">🧮 ${t('counted')} <small>(${esc(c.by||'')})</small></span><b>${money(c.amount)}</b><button data-a="ccopen" data-day="${repDay}" style="width:auto;border-radius:8px;padding:0 10px">✎</button></div>
+      <div class="change ${df<0?'bad':''}" style="font-size:18px;${df>0?'background:#fff3cd;color:#5c4400':''}">${df===0?t('matches'):df>0?t('over')+': '+money(df):t('shortBy')+': '+money(-df)}</div>`})()}
     <div class="line" style="color:#4d86e8"><span class="n">📲 ${t('sinpeSales')}</span><b>${money(sinpe)}</b></div></div>`})()}
   <h3>${t('byProd')}</h3>${rows.length?rows.map((r,i)=>`<div style="margin-bottom:8px"><div style="display:flex;justify-content:space-between"><span>${i==0?'🏆 ':''}${esc(r.emoji)} ${esc(r.name)} × ${r.q}</span><b>${money(r.m)}</b></div>
     <div class="bar" style="width:${Math.max(4,r.m/max*100)}%"></div></div>`).join(''):`<div class="empty">${t('noSales')}</div>`}
@@ -171,11 +195,11 @@ function codeForm(title,withId,withAdmin){
 }
 let codeTarget=null, pendingBackup=null;
 function exportBackup(){
-  const data={app:'NovarePoS',version:1,exportedAt:new Date().toISOString(),users,items:load('pos.items',[]),sales:load('pos.sales',[]),starts:starts()};
+  const data={app:'NovarePoS',version:1,exportedAt:new Date().toISOString(),users,items:load('pos.items',[]),sales:load('pos.sales',[]),starts:starts(),counts:counts()};
   const blob=new Blob([JSON.stringify(data,null,1)],{type:'application/json'});
   const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='novarepos-backup-'+dayKey(new Date())+'.json';
   document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
-  save('pos.lastExport',Date.now());if(tab==='users')rUsers();
+  save('pos.lastExport',Date.now());render();
 }
 function cleanBackup(d){
   if(!d||d.app!=='NovarePoS'||!Array.isArray(d.users)||!Array.isArray(d.items)||!Array.isArray(d.sales))return null;
@@ -185,16 +209,18 @@ function cleanBackup(d){
   const sl=d.sales.filter(x=>x&&num(x.id)&&num(x.ts)&&num(x.total)&&Array.isArray(x.lines)).map(x=>({id:x.id,ts:x.ts,by:str(x.by)?x.by:'',pay:x.pay==='sinpe'?'sinpe':'cash',total:x.total,received:num(x.received)?x.received:x.total,change:num(x.change)?x.change:0,
     lines:x.lines.filter(l=>l&&str(l.name)&&num(l.price)&&num(l.qty)).map(l=>({id:l.id,name:l.name.slice(0,60),emoji:str(l.emoji)?l.emoji.slice(0,8):'',price:l.price,qty:l.qty}))}));
   const st={};if(d.starts&&typeof d.starts==='object')for(const k in d.starts){if(/^\d{4}-\d\d-\d\d$/.test(k)&&num(d.starts[k])&&d.starts[k]>=0)st[k]=Math.round(d.starts[k])}
-  return{users:us,items:it,sales:sl,starts:st};
+  const ct={};if(d.counts&&typeof d.counts==='object')for(const k in d.counts){const c=d.counts[k];if(/^\d{4}-\d\d-\d\d$/.test(k)&&c&&num(c.amount)&&c.amount>=0)ct[k]={amount:Math.round(c.amount),by:str(c.by)?c.by:'',ts:num(c.ts)?c.ts:0}}
+  return{users:us,items:it,sales:sl,starts:st,counts:ct};
 }
 function applyBackup(mode){
   const b=pendingBackup;pendingBackup=null;if(!b)return;
   if(mode==='replace'){
     if(!b.users.some(u=>u.admin)){alert(t('noAdmin'));return}
-    users=b.users;save('pos.users',users);save('pos.items',b.items);save('pos.sales',b.sales);save('pos.starts',b.starts);
+    users=b.users;save('pos.users',users);save('pos.items',b.items);save('pos.sales',b.sales);save('pos.starts',b.starts);save('pos.counts',b.counts);
   }else{
     const sales0=load('pos.sales',[]),ids=new Set(sales0.map(x=>x.id));b.sales.forEach(x=>{if(!ids.has(x.id))sales0.push(x)});sales0.sort((a,c)=>a.ts-c.ts);save('pos.sales',sales0);
     const items0=load('pos.items',[]);b.items.forEach(i=>{if(!items0.some(x=>x.name.toLowerCase()===i.name.toLowerCase()))items0.push({...i,id:Date.now()+items0.length+Math.floor(Math.random()*1e6)})});save('pos.items',items0);
+    {const o=counts();for(const k in b.counts)if(!(k in o))o[k]=b.counts[k];save('pos.counts',o)}
     {const o=starts();for(const k in b.starts)if(!(k in o))o[k]=b.starts[k];save('pos.starts',o)}
     b.users.forEach(u=>{if(!users.some(x=>x.id===u.id))users.push(u)});save('pos.users',users);
   }
@@ -236,11 +262,16 @@ document.addEventListener('click',async e=>{
     lock.n++;if(lock.n>=5){lock.until=Date.now()+30000;lock.n=0}save('pos.lock',lock);
     $('#amsg').textContent=t('bad');return;
   }
+  if(a==='ccopen'){countForm(b.dataset.day);return}
+  if(a==='ccadd'){$('#cc').value=(parseInt($('#cc').value.replace(/\D/g,'')||'0',10)+ +b.dataset.v);return}
+  if(a==='ccclear'){$('#cc').value='';$('#cc').focus();return}
+  if(a==='ccsave'){const raw=$('#cc').value.replace(/\D/g,'');if(raw==='')return;const o=counts();o[b.dataset.day]={amount:parseInt(raw,10),by:user.id,ts:Date.now()};save('pos.counts',o);closeModal();render();return}
   if(a==='sbopen'){startForm(b.dataset.day);return}
   if(a==='sbset'){$('#sb').value=(parseInt($('#sb').value.replace(/\D/g,'')||'0',10)+ +b.dataset.v);return}
   if(a==='sbclear'){$('#sb').value='';$('#sb').focus();return}
   if(a==='sbexact'){$('#sb').value='';$('#sb').focus();return}
   if(a==='sbsave'){const v=parseInt($('#sb').value.replace(/\D/g,''),10);if(!(v>=0))return;const o=starts();o[b.dataset.day]=v;save('pos.starts',o);closeModal();render();return}
+  if(a==='bklater'){sessionStorage.setItem('pos.bkSnooze',Date.now()+4*36e5);renderBackupBanner();return}
   if(a==='export'){exportBackup();return}
   if(a==='importpick'){$('#file').value='';$('#file').click();return}
   if(a==='doimport'){applyBackup(b.dataset.mode);return}
@@ -306,7 +337,7 @@ $('#file').onchange=async e=>{
       <button class="big gray" data-a="mclose">${t('cancel')}</button>`);
   }catch{alert(t('badFile'))}
 };
-const VERSION='v12';
+const VERSION='v13';
 if('serviceWorker' in navigator){
   const had=!!navigator.serviceWorker.controller;let reloaded=false;
   navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!reloaded){reloaded=true;location.reload()}});

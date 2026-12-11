@@ -27,7 +27,8 @@ Live: https://rafarodra.github.io/NovarePoS/
 - The starting balance screen has the same quick buttons as a sale (500 to 20k, they add up), an "Exact amount" button to type any amount, and ✕ to clear.
 - Reports show, for the chosen day: starting balance, plus cash sales, equals cash in till. SINPE sales are listed apart because that money goes to the bank, not the till.
 - The cash in till counts the cash sales of all users, even when the user filter is on.
-- Any user can set or change the balance of any day. Backups include the balances.
+- Any user can set or change the balance of any day.
+- End-of-day cash count: in Reports, tap "Count cash" and enter the cash counted in the till (quick buttons add up). The app shows "Matches", "Over" or "Short" against the expected cash in till. Counts are saved per day with the user's name and are included in backups. Backups include the balances.
 
 ### Products (inventory)
 - Add a product with an emoji, name and price.
@@ -59,6 +60,7 @@ Live: https://rafarodra.github.io/NovarePoS/
 - The admin can import a backup in two ways: Merge (keep current data, add what is missing) or Replace everything.
 - On a new phone with no users, the first screen has "Restore from a backup file".
 - The Users tab shows the date of the last export.
+- Backup reminder (admin only): a yellow banner shows when there are sales after the last export and the last export is over 24 hours old or never done. "Export now" saves a backup. "Later" hides the banner for 4 hours.
 - Keep the file private. It contains the scrambled codes.
 
 ### General

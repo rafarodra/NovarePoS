@@ -66,6 +66,7 @@ label{font-weight:600;font-size:14px;color:var(--muted)}
 .bar{height:16px;background:linear-gradient(90deg,var(--pink),#ffb3d1);border-radius:8px}
 h3{margin:16px 0 8px}
 .kpi{display:flex;gap:8px}.kpi div{flex:1;background:var(--card);border-radius:16px;padding:12px 6px;text-align:center;box-shadow:var(--shadow);color:var(--muted);font-size:13px;font-weight:600}.kpi b{display:block;font-size:22px;color:var(--ink);margin-top:2px}
+#bk{align-items:center;gap:8px;margin:10px 10px 0;padding:10px 12px;background:#fff3cd;color:#5c4400;border-radius:14px;font-size:14px;box-shadow:var(--shadow)}#bk button{border:0;border-radius:10px;padding:10px 12px;font-weight:700;background:#fff;color:#5c4400;min-height:44px}
 .empty{color:var(--muted);text-align:center;padding:30px 10px}
 .warn{background:#fff3cd!important;border-color:#e0a800!important;color:#5c4400!important}
 .modal{position:fixed;inset:0;background:#000a;display:none;align-items:center;justify-content:center;padding:16px;z-index:5}
@@ -78,6 +79,7 @@ h3{margin:16px 0 8px}
 <body>
 <header><div style="line-height:1.15;min-width:0"><div style="white-space:nowrap">🍫 NovarePoS</div><div id="day" style="font-weight:500;font-size:12px;opacity:.85"></div></div>
 <div style="display:flex;gap:6px;align-items:center;flex-wrap:nowrap"><span id="who" style="font-weight:600;font-size:13px;white-space:nowrap;max-width:90px;overflow:hidden;text-overflow:ellipsis"></span><button id="out" data-a="logout"></button><button id="lang" data-a="lang"></button></div></header>
+<div id="bk" style="display:none"></div>
 <main id="main"></main>
 <nav>
 <button data-t="sell">🛒</button><button data-t="items">📦</button><button data-t="report">📊</button><button data-t="users">👤</button>
